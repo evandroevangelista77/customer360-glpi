@@ -1,0 +1,29 @@
+<!--passo|4. Passo a passo: do primeiro acesso ao relatório-->
+<p>Este é o roteiro completo, na ordem em que o time usa o plugin. Cada passo aponta para a seção com os detalhes e as telas.</p>
+<ol class="steps">
+<li><b>Libere o acesso</b> — em Administração → Perfis, aba <i>Customer 360</i>, marque os direitos de cada perfil (seção <a href="#acesso">3</a>).</li>
+<li><b>Confira as Configurações</b> — pesos e faixas do Health Score, janela de renovação (padrão 90 dias), marcos de aviso (180/120/90/60/30) e se os avisos saem pelo plugin Avisos (seção <a href="#config">13</a>). Os padrões já vêm da planilha do CS.</li>
+<li><b>Traga a carteira</b> — em <i>Importar</i>, envie o CSV da carteira (clientes, classe ABC, CSM, vencimento e as seis notas) e o CSV de contratos e itens exportado do RM (seção <a href="#importar">12</a>). Linhas sem cliente válido vão para a <b>fila de exceções</b>.</li>
+<li><b>Ligue cada conta à entidade do GLPI</b> — na ficha da conta, campo <i>Entidade do GLPI (chamados e CSAT)</i>. É o que traz o CSAT e o SLA (seções <a href="#conta">8</a> e <a href="#csat">16</a>).</li>
+<li><b>Venda no CRM</b> — ao ganhar a venda, o CRM exige CNPJ válido e os <i>Dados do contrato</i> (tipo, início, duração e aviso prévio). Em <i>Contas</i>, a venda aparece na caixa <b>Vendas ganhas no CRM sem contrato</b>; clique em <b>Criar conta e contrato</b> e você é levado ao contrato (seções <a href="#contas">7</a> e <a href="#crm">15</a>).</li>
+<li><b>Complete o contrato</b> — confira vigência e aviso prévio, cadastre os <b>itens/SKU</b> e, se quiser, crie o contrato nativo do GLPI com um botão (seção <a href="#contratos">10</a>).</li>
+<li><b>Avalie a conta</b> — na ficha, preencha as notas do Health Score (as de Satisfação e de Entrega e SLA já vêm automáticas). Quando as seis notas existem, a conta ganha score, status e prioridade (seção <a href="#health">9</a>).</li>
+<li><b>Acompanhe o painel</b> — cartões, matriz P1–P4 e a lista de próximas renovações; clique em qualquer cartão para abrir a gaveta (seção <a href="#painel">6</a>).</li>
+<li><b>Trabalhe as renovações</b> — a rotina diária abre a renovação 180 dias antes do vencimento. Avance a etapa, crie a oportunidade no CRM e feche com <b>Renovou</b> ou <b>Perdeu</b> (seção <a href="#renov">11</a>).</li>
+<li><b>Acompanhe o churn</b> — em <i>Churn</i>, trate primeiro os clientes em possível churn de risco alto e registre perdas, cancelamentos e reduções com o motivo (seção <a href="#churn">11A</a>).</li>
+<li><b>Gere o relatório</b> — no painel, botão <b>Relatório executivo (PDF)</b> (seção <a href="#pdf">14</a>).</li>
+</ol>
+<div class="tip"><b>Primeiro dia na prática:</b> importar a carteira → ligar as 10 contas mais importantes à entidade do GLPI → avaliar o Health Score dessas contas → olhar o painel e o PDF. É o objetivo do plano de 90 dias do deck: 100% da base classificada, Health Score dos clientes A calculado e renovações mapeadas.</div>
+[[img:churn-risco|Passo 10: a tela Churn mostra quem está em possível churn e quem já foi perdido.]]
+<h3>4.1 Glossário</h3>
+<table><thead><tr><th>Termo</th><th>Significado</th></tr></thead><tbody>
+<tr><td><b>LAER</b></td><td>Land (vender e implantar), Adopt (gerar valor), Expand (crescer na conta), Renew (renovar).</td></tr>
+<tr><td><b>CSM</b></td><td>Customer Success Manager: dono do relacionamento depois da venda.</td></tr>
+<tr><td><b>ARR / MRR</b></td><td>Receita recorrente anual / mensal (ARR ÷ 12) dos contratos ativos.</td></tr>
+<tr><td><b>ATR</b></td><td>Valor disponível para renovar: ARR dos contratos ativos que vencem na janela (90 dias por padrão).</td></tr>
+<tr><td><b>GRR</b></td><td>Retenção da receita: (receita inicial − cancelamentos − reduções) ÷ receita inicial. Não conta expansão.</td></tr>
+<tr><td><b>NRR</b></td><td>Valor renovado ÷ ATR, já com expansão e contração.</td></tr>
+<tr><td><b>CSAT / NPS</b></td><td>Satisfação (nota de 1 a 5) e Net Promoter Score (% promotores − % detratores).</td></tr>
+<tr><td><b>SKU</b></td><td>Código do produto/serviço vendido; um contrato tem vários itens.</td></tr>
+<tr><td><b>Entidade</b></td><td>Estrutura do GLPI que separa os clientes; os chamados e as pesquisas pertencem a uma entidade.</td></tr>
+</tbody></table>

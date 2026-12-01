@@ -1,0 +1,42 @@
+<svg viewBox="0 0 1100 600" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<style>.t{font-size:14px;font-weight:700;fill:#0f172a}.s{font-size:11.5px;fill:#475569}.lb{font-size:11.5px;fill:#1e293b;font-weight:600}.c{font-size:15px;font-weight:800;fill:#fff}.cs{font-size:11.5px;fill:#e0e7ff}</style>
+</defs>
+<rect width="1100" height="600" rx="14" fill="#fff" stroke="#e2e8f0"/>
+<!-- centro -->
+<rect x="390" y="230" width="320" height="140" rx="16" fill="#4338ca"/>
+<text x="550" y="268" text-anchor="middle" class="c">CUSTOMER 360</text>
+<text x="550" y="292" text-anchor="middle" class="cs">Contas · Contratos e itens/SKU</text>
+<text x="550" y="310" text-anchor="middle" class="cs">Health Score · Priorização P1–P4</text>
+<text x="550" y="328" text-anchor="middle" class="cs">Renovações (GRR/NRR) · Painel · PDF</text>
+<text x="550" y="352" text-anchor="middle" class="cs" font-weight="700">chave de ligação: CNPJ + entidade do GLPI</text>
+<!-- satélites -->
+<g><rect x="40" y="40" width="270" height="110" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/><text x="58" y="68" class="t">CRM (plugin crm)</text><text x="58" y="88" class="s">funil de vendas, oportunidades, CNPJ</text><text x="58" y="104" class="s">0.8.0: exige CNPJ válido e dados do</text><text x="58" y="120" class="s">contrato para ganhar a venda</text><text x="58" y="138" class="s" fill="#64748b">(abre o Ciclo Financeiro ao ganhar)</text></g>
+<g><rect x="40" y="450" width="270" height="110" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/><text x="58" y="478" class="t">Satisfação (plugin satisfacao)</text><text x="58" y="498" class="s">pesquisas CSAT e NPS por chamado,</text><text x="58" y="514" class="s">projeto, evento ou ciclo</text><text x="58" y="534" class="s" fill="#047857" font-weight="700">o Customer 360 só lê (por entidade)</text></g>
+<g><rect x="790" y="40" width="270" height="110" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/><text x="808" y="68" class="t">Avisos (plugin avisos)</text><text x="808" y="88" class="s">sino · pop-up · canal do Teams</text><text x="808" y="104" class="s">origem “Customer 360” (Canal::SOURCES)</text><text x="808" y="122" class="s">cada aviso é enviado uma vez só</text></g>
+<g><rect x="790" y="450" width="270" height="110" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/><text x="808" y="478" class="t">GLPI nativo</text><text x="808" y="498" class="s">entidades · chamados e SLA</text><text x="808" y="514" class="s">contrato nativo · perfis e direitos</text><text x="808" y="530" class="s">ações automáticas (cron)</text></g>
+<g><rect x="415" y="40" width="270" height="86" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/><text x="433" y="68" class="t">RM (ERP TOTVS)</text><text x="433" y="88" class="s">ainda sem integração direta</text><text x="433" y="104" class="s">entra por arquivo CSV (ID do RM)</text></g>
+<g><rect x="415" y="474" width="270" height="86" rx="12" fill="#faf5ff" stroke="#a855f7" stroke-width="1.8"/><text x="433" y="502" class="t">VMO</text><text x="433" y="522" class="s">iniciativa INI-0027 (roadmap)</text><text x="433" y="538" class="s">aba Documentação com o manual</text></g>
+<!-- setas -->
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#m)">
+<path d="M310,120 L390,250" stroke="#2563eb"/>
+<path d="M395,268 L318,148" stroke="#2563eb" stroke-dasharray="6 4"/>
+<path d="M310,490 L390,350" stroke="#10b981"/>
+<path d="M550,126 V230" stroke="#f59e0b"/>
+<path d="M710,260 L790,130" stroke="#f97316" stroke-dasharray="6 4"/>
+<path d="M790,490 L710,350" stroke="#22c55e"/>
+<path d="M712,340 L788,478" stroke="#22c55e" stroke-dasharray="6 4"/>
+<path d="M550,370 V474" stroke="#a855f7" stroke-dasharray="6 4"/>
+</g>
+<text x="318" y="205" class="lb" fill="#1d4ed8" transform="rotate(58 318 205)">venda ganha → conta e contrato</text>
+<text x="84" y="236" class="lb" fill="#1d4ed8">renovação → oportunidade (tracejada)</text>
+<text x="326" y="436" class="lb" fill="#047857" transform="rotate(-55 326 436)">CSAT/NPS</text>
+<text x="560" y="182" class="lb" fill="#b45309">contratos e itens (CSV)</text>
+<text x="742" y="232" class="lb" fill="#c2410c" transform="rotate(-57 742 232)">vencimentos e alertas</text>
+<text x="742" y="414" class="lb" fill="#15803d" transform="rotate(-58 742 414)">chamados e SLA</text>
+<text x="740" y="432" class="lb" fill="#15803d" transform="rotate(58 740 432)">contrato nativo</text>
+<text x="562" y="425" class="lb" fill="#7e22ce">iniciativa e documentação</text>
+<!-- legenda -->
+<g><line x1="40" y1="590" x2="80" y2="590" stroke="#475569" stroke-width="2" marker-end="url(#m)"/><text x="88" y="594" class="s">o plugin recebe ou lê</text><line x1="270" y1="590" x2="310" y2="590" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m)"/><text x="318" y="594" class="s">o plugin cria, grava ou envia</text></g>
+</svg>

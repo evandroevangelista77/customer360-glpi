@@ -1,0 +1,48 @@
+<!--churn|11A. Churn-->
+<p><b>Para que serve:</b> medir e governar a perda de receita e de clientes: perdas na renovação, cancelamentos, reduções (downsell), contas perdidas e recuperadas (win-back) — sempre com <b>motivo padronizado</b> — e, antes que a perda aconteça, mostrar <b>quais clientes estão em possível churn</b>. <b>Caminho:</b> Customer 360 → Churn.</p>
+[[img:churn-topo|Tela Churn: filtros (período, tipo, motivo, classe, CSM) e os cartões de indicadores.]]
+<h3>11A.1 Cartões do topo</h3>
+<table><thead><tr><th>Cartão</th><th>O que mede</th></tr></thead><tbody>
+<tr><td><b>Em possível churn</b></td><td>Contas ativas com sinais de risco agora (seção 11A.2). Abre a gaveta com a lista.</td></tr>
+<tr><td><b>Churn de receita</b></td><td>(receita perdida + reduções) ÷ ARR no início do período.</td></tr>
+<tr><td><b>Receita perdida</b></td><td>Soma das perdas na renovação e dos cancelamentos no período.</td></tr>
+<tr><td><b>Reduções (downsell)</b></td><td>Quanto o cliente diminuiu o valor do contrato sem sair.</td></tr>
+<tr><td><b>Churn de clientes</b></td><td>Contas perdidas ÷ contas ativas no início do período.</td></tr>
+<tr><td><b>Contas perdidas (hoje)</b></td><td>Contas sem nenhum contrato ativo depois de uma perda ou cancelamento.</td></tr>
+<tr><td><b>Win-back</b></td><td>Contas perdidas que voltaram com um novo contrato ativo.</td></tr>
+</tbody></table>
+<p>O período do filtro vai de 90 dias a 24 meses (padrão: 12 meses). Tipo, motivo, classe e CSM refinam todos os números e a lista de eventos.</p>
+<h3>11A.2 Clientes em possível churn (meio da tela)</h3>
+<p>No meio da tela ficam duas tabelas lado a lado em largura total: <b>Clientes em possível churn</b> e <b>Clientes em churn (contas perdidas)</b>, no mesmo modelo da gestão de eventos. Clicar numa linha abre a gaveta da conta com os sinais e os botões <b>Abrir conta 360°</b> e <b>Plano de ação</b>.</p>
+[[img:churn-risco|Possível churn: cada conta mostra os sinais, o ARR, o vencimento e o nível de risco; ao lado, as contas já perdidas e o motivo.]]
+<table><thead><tr><th>Sinal</th><th>Peso</th><th>Quando aparece</th></tr></thead><tbody>
+<tr><td><b>Health Score Vermelho</b></td><td>3</td><td>A conta está vermelha na última avaliação.</td></tr>
+<tr><td><b>Contrato vencido e ainda ativo</b></td><td>3</td><td>A vigência passou e ninguém renovou nem encerrou.</td></tr>
+<tr><td><b>CSAT abaixo do limite</b></td><td>2</td><td>Média do CSAT abaixo do limite configurado, com respostas suficientes.</td></tr>
+<tr><td><b>Chamados vencidos (SLA)</b></td><td>2</td><td>Chamados da entidade fora do SLA acima do limite.</td></tr>
+<tr><td><b>Renovação próxima com risco</b></td><td>2</td><td>Contrato vence na janela e a conta está amarela/vermelha.</td></tr>
+<tr><td><b>Renovação sem plano de sucesso</b></td><td>1</td><td>Contrato vence na janela e não há plano de ação aberto.</td></tr>
+</tbody></table>
+<p>Nível de risco pela soma dos pesos: <b>Alto</b> (5 ou mais), <b>Médio</b> (3 a 4) e <b>Baixo</b> (menos que 3). A lista vem ordenada por pontos e, em empate, pelo maior ARR.</p>
+[[img:churn-d-risco|Gaveta do cartão “Em possível churn”: contas por nível de risco, com os sinais e o ARR.]]
+[[img:churn-d-conta|Gaveta de uma conta em risco: ARR, Health Score, próximo vencimento, cada sinal explicado e atalhos.]]
+<h3>11A.3 Motivos e eventos</h3>
+<p>“Motivos do churn” soma, por motivo padronizado, a receita perdida e o número de eventos. Abaixo, os eventos agrupados por mês, em Tabela principal: conta, responsável, tipo, motivo, tamanho (barra proporcional) e data. Clicar numa linha abre a gaveta do evento.</p>
+[[img:churn-motivos|Motivos do churn por valor perdido e lista de eventos por mês.]]
+[[img:churn-d-evento|Gaveta de um evento: motivo, observação, valor antes e depois, contrato e quem registrou.]]
+<p>Motivos padronizados: preço, concorrente, orçamento/verba, mudança de decisor, insatisfação com o serviço, produto não atende, fim do projeto, fusão/aquisição, inadimplência e outro.</p>
+<h3>11A.4 Como registrar</h3>
+<table><thead><tr><th>Situação</th><th>Onde registrar</th><th>O que acontece</th></tr></thead><tbody>
+<tr><td><b>Perda na renovação</b></td><td>Renovações → <b>Perdeu</b> (motivo obrigatório)</td><td>Contrato encerrado, renovação perdida, evento de churn criado e GRR recalculado.</td></tr>
+<tr><td><b>Cancelamento</b></td><td>Ficha do contrato → <b>Cancelar contrato</b></td><td>Contrato cancelado na data informada, com motivo; a conta vira “perdida” se não tiver outro contrato ativo.</td></tr>
+<tr><td><b>Redução (downsell)</b></td><td>Ficha do contrato → <b>Registrar redução</b></td><td>Informa o novo valor anual (menor); a diferença entra como receita reduzida.</td></tr>
+<tr><td><b>Win-back</b></td><td>Automático</td><td>Um novo contrato ativo numa conta perdida marca a conta como recuperada.</td></tr>
+</tbody></table>
+[[img:renovacoes-perdeu|Em Renovações, “Perdeu” pede o motivo padronizado e uma observação opcional.]]
+[[img:contrato-churn|Na ficha do contrato: “Cancelar contrato” pede data, motivo e observação; “Registrar redução” pede o novo valor.]]
+<div class="note">A data do evento não pode estar no futuro. Todo evento exige motivo; sem ele o plugin não grava.</div>
+<h3>11A.5 No painel executivo e no PDF</h3>
+<p>O painel traz os cartões <b>Churn de receita (12 meses)</b>, <b>Em possível churn</b> e <b>Churn de clientes (12 meses)</b> e, no meio da tela, as mesmas duas tabelas (“Clientes em possível churn” e “Clientes em churn”), com o link <b>Ver Churn</b>. O PDF executivo ganhou a seção <b>5. Churn</b> (página 6).</p>
+[[img:painel-cards-churn|Painel executivo: cartões de churn ao lado de ARR, ATR e renovação.]]
+[[img:painel-risco|Painel executivo: clientes em possível churn e clientes em churn no meio da tela.]]
+<div class="tip"><b>Rotina sugerida:</b> semanalmente, abra Churn, trate primeiro os de risco <b>Alto</b> (abrir conta 360° → plano de ação) e revise os motivos do mês; ao fechar um trimestre, analise por motivo onde está a perda de receita.</div>

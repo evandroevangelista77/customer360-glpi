@@ -1,0 +1,51 @@
+<!--conta|8. A conta 360° (ficha do cliente)-->
+<p><b>Para que serve:</b> é a tela central do cliente: tudo o que se sabe sobre ele, na ordem em que o CSM trabalha. <b>Caminho:</b> Contas → clique no nome da conta (ou no botão <b>Abrir conta 360°</b> da gaveta).</p>
+<h3>8.1 Cabeçalho: os cinco cartões</h3>
+[[img:conta-topo|Topo da conta: cartões de Health Score, ARR, próximo vencimento, prioridade e cobertura, e o formulário “Dados da conta”.]]
+<table><thead><tr><th>Cartão</th><th>O que mostra</th><th>Ao clicar (gaveta)</th></tr></thead><tbody>
+<tr><td><b>Health Score</b></td><td>Score (0–100) e status.</td><td>As seis dimensões com a nota em uso, o peso e de onde vem a nota (CSM ou automática); aviso de alerta crítico; botão para editar a avaliação.</td></tr>
+<tr><td><b>Receita anual (ARR)</b></td><td>Soma dos contratos ativos e o MRR.</td><td>Todos os contratos da conta, com vigência, valor e situação; botão <b>Novo contrato</b>.</td></tr>
+<tr><td><b>Próximo vencimento</b></td><td>Data do contrato ativo que vence primeiro.</td><td>Contratos ativos por data de término, com dias restantes e aviso prévio.</td></tr>
+<tr><td><b>Prioridade</b></td><td>P1 a P4 da matriz impacto × risco.</td><td>Explica o quadrante, o impacto (receita) e o risco (Health Score).</td></tr>
+<tr><td><b>Cobertura</b></td><td>Modelo de atendimento pela classe ABC (A: CS + TAM dedicados; B estratégico: CS dedicado; B padrão: CS compartilhado; C: modelo digital).</td><td>Classe, CSM, comercial e datas de QBR.</td></tr>
+</tbody></table>
+[[img:conta-d-prio|Gaveta do cartão “Prioridade”: o quadrante da matriz, o impacto (receita) e o risco (Health Score) da conta.]]
+<h3>8.2 Dados da conta</h3>
+<table><thead><tr><th>Campo</th><th>Para que serve</th></tr></thead><tbody>
+<tr><td><b>Nome do cliente *</b></td><td>Obrigatório.</td></tr>
+<tr><td><b>CNPJ</b></td><td>14 dígitos, com ou sem máscara. O plugin valida os dígitos verificadores e recusa CNPJ inválido ou repetido em outra conta. É a chave de ligação com o CRM e o RM.</td></tr>
+<tr><td><b>Grupo econômico</b></td><td>Texto igual para todas as contas do mesmo grupo (ex.: “Grupo Horizonte”); permite filtrar e consolidar.</td></tr>
+<tr><td><b>Segmento / Fabricante principal</b></td><td>Classificação para filtros e relatórios.</td></tr>
+<tr><td><b>Classe ABC</b></td><td>Define a cobertura (A, B estratégico, B padrão, C).</td></tr>
+<tr><td><b>Situação</b></td><td>Ativo, Em onboarding ou Inativo (inativa sai do painel e das rotinas).</td></tr>
+<tr><td><b>CSM responsável / Executivo comercial</b></td><td>Recebem os avisos da conta (vencimentos, conta no vermelho, CSAT baixo).</td></tr>
+<tr><td><b>Entidade do GLPI (chamados e CSAT)</b></td><td><b>Campo-chave:</b> liga a conta à entidade do cliente no GLPI. Sem ele não há CSAT nem SLA automáticos. A entidade e as suas filhas entram na conta.</td></tr>
+<tr><td><b>Contato (nome, e-mail, telefone)</b></td><td>Usado ao criar a oportunidade de renovação no CRM (o CRM exige e-mail ou telefone).</td></tr>
+<tr><td><b>Em CS desde / Último QBR / Próximo QBR</b></td><td>Cadência da conta.</td></tr>
+<tr><td><b>Plano de sucesso</b></td><td>Joint Action Plan: resultado desejado, papéis do CSM e do SDM/NOC, marcos. A rotina avisa quando uma renovação a 90 dias não tem plano.</td></tr>
+</tbody></table>
+<h3>8.3 Health Score da conta</h3>
+<p>Resumo aqui; a metodologia completa está na seção <a href="#health">9</a>.</p>
+[[img:conta-health|Avaliação do Health Score: as seis dimensões com peso, nota em uso, origem da nota (informada pelo CSM ou automática) e o campo para a sua nota.]]
+[[img:conta-d-health|Gaveta do Health Score: nota em uso de cada dimensão e o texto que explica as notas automáticas.]]
+<h3>8.4 Contratos da conta</h3>
+[[img:conta-contratos|Contratos da conta (origem RM, vigência, ARR, itens e situação); logo abaixo, os cartões de Satisfação e Atendimento. “Novo contrato” abre o formulário já com a conta preenchida.]]
+<h3>8.5 Satisfação (CSAT/NPS) e Atendimento (chamados)</h3>
+<p>Aparecem lado a lado quando a conta tem uma entidade do GLPI ligada. Os números vêm dos plugins <b>Satisfação</b> e dos <b>chamados do GLPI</b>; veja a seção <a href="#csat">16</a>.</p>
+[[img:conta-csat|Satisfação (CSAT/NPS) e Atendimento (chamados) de uma conta ligada a uma entidade do GLPI; abaixo, o cartão de oportunidades do CRM.]]
+<table><thead><tr><th>Indicador</th><th>Como é calculado</th></tr></thead><tbody>
+<tr><td><b>CSAT médio</b></td><td>Média das notas (1 a 5) das pesquisas respondidas nos últimos 180 dias (ajustável) pelos chamados da entidade.</td></tr>
+<tr><td><b>Satisfeitos</b></td><td>% das notas 4 e 5.</td></tr>
+<tr><td><b>NPS</b></td><td>% de promotores (9–10) menos % de detratores (0–6), quando a pesquisa tem a pergunta de NPS.</td></tr>
+<tr><td><b>Pesquisas enviadas / % responderam</b></td><td>Taxa de resposta: com poucas respostas o CSAT não entra sozinho no Health Score.</td></tr>
+<tr><td><b>SLA cumprido</b></td><td>% dos chamados resolvidos nos últimos 90 dias que foram resolvidos dentro do prazo (considera só chamados com SLA).</td></tr>
+<tr><td><b>Chamados abertos / com prazo vencido</b></td><td>Backlog atual da entidade.</td></tr>
+</tbody></table>
+[[img:conta-d-csat|Gaveta do CSAT: médias, taxa de resposta e comentários recentes.]]
+[[img:conta-d-svc|Gaveta do Atendimento: SLA cumprido, chamados resolvidos e os abertos agora (com link para o chamado no GLPI).]]
+<h3>8.6 Oportunidades no CRM</h3>
+<p>Lista as oportunidades do CRM com o mesmo CNPJ (ou o mesmo nome de empresa), com situação (Aberta, Ganha, Perdida), valor e data de fechamento; cada título abre a oportunidade no CRM em outra aba.</p>
+[[img:conta-crm|Cartão “Oportunidades no CRM” de uma conta criada a partir de venda ganha.]]
+<h3>8.7 Plano de ação do CSM</h3>
+<p>Lista de ações com <b>tipo</b> (Ação, QBR, EBR, Check-in, Mitigação de risco), responsável e prazo. Para registrar, preencha a linha de baixo e clique em “+”. O botão verde conclui; o vermelho exclui. Ações atrasadas aparecem em vermelho e entram no relatório em PDF.</p>
+[[img:conta-acoes|Plano de ação da conta: ações abertas primeiro, ordenadas pelo prazo; as atrasadas ficam em vermelho.]]

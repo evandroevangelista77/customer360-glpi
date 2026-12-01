@@ -1,0 +1,31 @@
+<!--config|13. Configurações-->
+<p><b>Para que serve:</b> ajustar a metodologia e as janelas sem mexer em código. <b>Quem usa:</b> administradores (direito Atualizar). <b>Caminho:</b> Customer 360 → Configurações.</p>
+[[img:config|Configurações: integrações, Health Score, renovações e avisos, notas automáticas e execução da rotina diária.]]
+<h3>13.1 Integrações</h3>
+<p>Quatro cartões mostram o estado de cada integração: <b>CRM</b>, <b>Satisfação (CSAT/NPS)</b>, <b>Avisos</b> e <b>Chamados do GLPI</b> (sempre disponível). Verde = ativo; laranja = não instalado, inativo ou desligado.</p>
+<h3>13.2 Health Score</h3>
+<table><thead><tr><th>Campo</th><th>Padrão</th><th>Efeito</th></tr></thead><tbody>
+<tr><td>Pesos das seis dimensões</td><td>25 · 20 · 20 · 15 · 10 · 10</td><td>São normalizados (não precisam somar 100).</td></tr>
+<tr><td>Verde a partir de</td><td>70</td><td>Score mínimo para Verde.</td></tr>
+<tr><td>Amarelo a partir de</td><td>50</td><td>Abaixo disso é Vermelho (deve ser menor que o limite do Verde).</td></tr>
+<tr><td>Alto impacto: receita anual ≥</td><td>R$ 300.000</td><td>Define o impacto alto da matriz.</td></tr>
+<tr><td>Janela de renovação</td><td>90 dias</td><td>Define o ATR do painel.</td></tr>
+</tbody></table>
+<h3>13.3 Renovações e avisos</h3>
+<table><thead><tr><th>Campo</th><th>Padrão</th><th>Efeito</th></tr></thead><tbody>
+<tr><td>Abrir renovação com quantos dias para vencer</td><td>180</td><td>Quando a rotina abre a renovação.</td></tr>
+<tr><td>Marcos de aviso</td><td>180,120,90,60,30</td><td>Dias antes do vencimento em que o responsável é avisado.</td></tr>
+<tr><td>Enviar avisos pelo plugin Avisos</td><td>ligado</td><td>Sino, pop-up e Teams.</td></tr>
+<tr><td>Recalcular o Health Score na rotina diária</td><td>ligado</td><td>Atualiza as notas automáticas todo dia.</td></tr>
+</tbody></table>
+<h3>13.4 Notas automáticas (CSAT e chamados)</h3>
+<table><thead><tr><th>Campo</th><th>Padrão</th><th>Efeito</th></tr></thead><tbody>
+<tr><td>Período do CSAT</td><td>180 dias</td><td>Quais pesquisas entram.</td></tr>
+<tr><td>Respostas mínimas de CSAT</td><td>3</td><td>Abaixo disso o CSAT não vira nota sozinho.</td></tr>
+<tr><td>Avisar se o CSAT médio ficar abaixo de</td><td>3,0</td><td>Aviso mensal ao CSM e ao comercial.</td></tr>
+<tr><td>Período dos chamados para o SLA</td><td>90 dias</td><td>Quais chamados entram.</td></tr>
+<tr><td>Chamados com SLA mínimos</td><td>3</td><td>Abaixo disso a nota de Entrega e SLA não é automática.</td></tr>
+</tbody></table>
+<h3>13.5 Rotina diária</h3>
+[[img:config-rotina|Renovações e avisos, notas automáticas e o cartão “Rotina diária” com o botão Executar agora.]]
+<p>O botão <b>Executar agora</b> roda a rotina na hora (útil para testar): abre renovações, envia avisos e recalcula o Health Score. Ela roda sozinha uma vez por dia (seção <a href="#rotina">20</a>).</p>

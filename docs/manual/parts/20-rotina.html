@@ -1,0 +1,12 @@
+<!--rotina|20. Rotina diária (o que roda sozinho)-->
+<p>Uma vez por dia (e quando você clica em <b>Executar agora</b> nas Configurações), o plugin faz, nesta ordem:</p>
+<ol class="steps">
+<li><b>Abre as renovações:</b> para cada contrato ativo com término a até 180 dias (ajustável) cria a renovação (ATR = valor anual; responsável = comercial da conta ou CSM; etapa conforme os dias restantes) e <b>avança</b> a etapa da cadência se já passou do prazo (nunca volta).</li>
+<li><b>Avisa os vencimentos:</b> marco mais próximo (180/120/90/60/30), prazo de aviso prévio e contrato vencido ainda ativo — cada um uma vez só.</li>
+<li><b>Avisa renovação sem plano de sucesso</b> (90 dias ou menos) e <b>renovação ganha no CRM</b> que falta registrar.</li>
+<li><b>Recalcula o Health Score</b> das contas ativas e em onboarding (notas automáticas de CSAT e SLA), guarda o histórico quando muda e avisa quando a conta passa a Vermelho.</li>
+<li><b>Avisa CSAT baixo</b> (uma vez por mês por conta).</li>
+</ol>
+<p>O Health Score vermelho, o contrato vencido e o CSAT baixo que a rotina detecta alimentam a lista de <b>clientes em possível churn</b>:</p>
+[[img:painel-risco|Painel executivo: clientes em possível churn e clientes em churn.]]
+<div class="tip"><b>Teste rápido:</b> Configurações → <b>Executar agora</b>. A mensagem informa quantas ações foram feitas; os avisos aparecem no sino de quem é CSM ou comercial das contas.</div>

@@ -1,0 +1,20 @@
+<!--csat|16. Onde aparece o CSAT (plugin Satisfação)-->
+<p>O CSAT e o NPS são coletados pelo plugin <b>Satisfação</b> (pesquisas por chamado, projeto, evento ou ciclo). O Customer 360 <b>só lê</b> essas pesquisas e as agrega por cliente; a pesquisa continua sendo do plugin Satisfação.</p>
+[[img:sat-painel|Painel do plugin Satisfação: é de onde o Customer 360 lê as notas (CSAT por chamado, NPS, comentários).]]
+<h3>16.1 Como o dado chega à conta</h3>
+<ol class="steps">
+<li>O chamado do cliente é fechado e o plugin Satisfação envia a pesquisa; o cliente responde (notas de 1 a 5 e, se houver, a pergunta de NPS de 0 a 10, com comentário).</li>
+<li>A pesquisa herda a <b>entidade do GLPI</b> do chamado.</li>
+<li>No Customer 360, a conta tem o campo <i>Entidade do GLPI</i>; o plugin soma as pesquisas da entidade (e das filhas) respondidas nos últimos 180 dias.</li>
+</ol>
+<div class="note">Sem entidade ligada à conta, não há CSAT nem SLA. Pesquisas de <i>eNPS</i> (clima interno) são ignoradas.</div>
+<h3>16.2 Onde o CSAT aparece no Customer 360</h3>
+<table><thead><tr><th>Onde</th><th>O que aparece</th></tr></thead><tbody>
+<tr><td><b>Conta 360°</b></td><td>Cartão <i>Satisfação (CSAT/NPS)</i>: média (1–5), % satisfeitos, NPS, pesquisas enviadas e % que responderam, mais os comentários recentes (seção <a href="#conta">8.5</a>).</td></tr>
+<tr><td><b>Health Score</b></td><td>A média vira a nota automática da dimensão <i>Satisfação</i> (peso 15%), quando há pelo menos 3 respostas e o CSM não digitou uma nota.</td></tr>
+<tr><td><b>Painel executivo</b></td><td>Cartão <i>CSAT da carteira</i> (média das médias das contas) e a gaveta com o ranking.</td></tr>
+<tr><td><b>Avisos</b></td><td>“CSAT baixo: [conta]” uma vez por mês, ao CSM e ao comercial, quando a média fica abaixo do limite (padrão 3,0).</td></tr>
+<tr><td><b>Relatório em PDF</b></td><td>Seção <i>Experiência do cliente</i>, com CSAT, NPS, SLA, chamados abertos e vencidos por conta.</td></tr>
+</tbody></table>
+<h3>16.3 Parâmetros</h3>
+<p>Em <b>Configurações → Notas automáticas</b>: período do CSAT (180 dias), respostas mínimas (3) e o limite de aviso. Se o plugin Satisfação não estiver instalado, o Customer 360 funciona normalmente e mostra “plugin Satisfação não instalado” nos pontos acima.</p>

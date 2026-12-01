@@ -1,0 +1,44 @@
+<!--painel|6. Painel executivo-->
+<p><b>Para que serve:</b> responder, numa tela só, “como está a carteira, quanto está para renovar e onde preciso agir primeiro”. <b>Quem vê:</b> quem tem o direito <i>Ler</i> (os valores exigem o direito financeiro).</p>
+[[img:painel|Painel executivo: cartões de indicadores, matriz de priorização, carteira por Health Score e por classe, e próximas renovações.]]
+<h3>6.1 Os cartões</h3>
+<table><thead><tr><th>Cartão</th><th>O que mede</th><th>Ao clicar (gaveta)</th></tr></thead><tbody>
+<tr><td><b>Contas ativas</b></td><td>Quantidade de contas em acompanhamento (exceto inativas).</td><td>Lista das contas, da maior para a menor receita, com Health Score.</td></tr>
+<tr><td><b>Receita recorrente (ARR)</b></td><td>Soma da receita anual dos contratos ativos.</td><td>Contas com ARR, do maior para o menor, e o total (com MRR).</td></tr>
+<tr><td><b>Implantação</b></td><td>% de contas com Health Score calculado (KPI “Implantação” do deck).</td><td>Contas que faltam classificar (ABC) ou avaliar.</td></tr>
+<tr><td><b>ATR em 90 dias</b></td><td>ARR dos contratos ativos que vencem na janela.</td><td>Contratos da janela, com vencimento, valor e saúde; abaixo, os vencidos e ainda ativos.</td></tr>
+<tr><td><b>ATR em risco</b></td><td>% do ATR que está em conta Amarela ou Vermelha.</td><td>Só os contratos da janela cuja conta está em risco.</td></tr>
+<tr><td><b>Receita no vermelho</b></td><td>% do ARR em contas Vermelhas (KPI “Risco”).</td><td>Contas vermelhas e a receita envolvida.</td></tr>
+<tr><td><b>GRR / NRR (12 meses)</b></td><td>Retenção e renovação das renovações fechadas no último ano.</td><td>Renovações fechadas (renovadas e perdidas), com ATR e valor renovado.</td></tr>
+<tr><td><b>Taxa de renovação</b></td><td>Renovadas ÷ (renovadas + perdidas).</td><td>As mesmas renovações fechadas.</td></tr>
+<tr><td><b>Churn de receita (12 meses)</b></td><td>(receita perdida + reduções) ÷ ARR no início do período.</td><td>Eventos de churn do período, com motivo e valor.</td></tr>
+<tr><td><b>Em possível churn</b></td><td>Contas ativas com sinais de risco agora (Health vermelho, vencido, CSAT baixo, SLA, renovação sem plano).</td><td>Contas por nível de risco (Alto/Médio/Baixo) com os sinais.</td></tr>
+<tr><td><b>Churn de clientes (12 meses)</b></td><td>Contas perdidas ÷ contas ativas no início.</td><td>Contas perdidas, com motivo e data.</td></tr>
+<tr><td><b>CSAT da carteira</b></td><td>Média do CSAT das contas com respostas suficientes.</td><td>Contas da pior para a melhor satisfação, com nº de respostas e NPS.</td></tr>
+</tbody></table>
+[[img:painel-d-atr|Gaveta do cartão “ATR em 90 dias”: contratos que vencem na janela e, abaixo, os vencidos ainda ativos.]]
+<div class="note">Com poucos dados os cartões GRR e NRR mostram “—”: eles só existem depois da primeira renovação fechada (botão <i>Renovou</i> ou <i>Perdeu</i>).</div>
+<h3>6.2 Matriz de priorização</h3>
+<p>Combina <b>impacto financeiro</b> (receita anual igual ou acima de R$ 300 mil, ajustável) com <b>risco</b> (Health Score Amarelo ou Vermelho). Só contas já avaliadas entram. Cada quadrante abre a gaveta com as contas.</p>
+<table><thead><tr><th>Quadrante</th><th>Ação recomendada (deck)</th></tr></thead><tbody>
+<tr><td><b>P1</b> alto impacto · alto risco</td><td>Ação imediata para reduzir risco e proteger a receita — <b>1º foco</b>.</td></tr>
+<tr><td><b>P2</b> alto impacto · baixo risco</td><td>Expandir e desenvolver novas oportunidades.</td></tr>
+<tr><td><b>P3</b> baixo impacto · alto risco</td><td>Monitorar de perto e entender as causas.</td></tr>
+<tr><td><b>P4</b> baixo impacto · baixo risco</td><td>Automatizar e atender com eficiência.</td></tr>
+</tbody></table>
+[[img:painel-d-q1|Gaveta do quadrante P1: as contas de alto impacto e alto risco, com Health Score e receita.]]
+<h3>6.3 Carteira por Health Score e por classe</h3>
+<p>As barras mostram quantas contas e quanta receita estão em cada status (Verde, Amarelo, Vermelho, Sem avaliação) e em cada classe de cobertura (A, B estratégico, B padrão, C). Clique na barra para ver as contas.</p>
+[[img:painel-d-vermelho|Gaveta “Health Score: Vermelho”: contas em risco que devem estar sob gestão intensiva.]]
+<h3>6.4 Próximas renovações</h3>
+<p>Tabela com as renovações em aberto mais próximas. Clicar na linha abre a gaveta com o contrato, a saúde da conta e botões para abrir o pipeline ou a ficha da conta.</p>
+[[img:painel-d-renov|Gaveta de uma renovação: etapa da cadência, contrato, saúde e atalhos.]]
+<h3>6.5 CSAT da carteira</h3>
+[[img:painel-d-csat|Gaveta “CSAT da carteira”: média por conta, número de respostas e NPS.]]
+<h3>6.6 Botão “Relatório executivo (PDF)”</h3>
+<p>No cabeçalho do painel (só com o direito financeiro). Gera e baixa o PDF descrito na seção <a href="#pdf">14</a>.</p>
+<h3>6.7 Churn no meio da tela</h3>
+<p>Entre a matriz e as próximas renovações ficam as tabelas <b>Clientes em possível churn</b> e <b>Clientes em churn</b>; o link <b>Ver Churn</b> abre a tela completa (seção <a href="#churn">11A</a>).</p>
+[[img:painel-risco|Painel: possível churn e clientes em churn no meio da tela.]]
+<h3>6.8 Avisos no topo</h3>
+<p>Quando há vendas ganhas no CRM sem contrato ou linhas na fila de exceções, aparece uma faixa amarela com atalhos para resolver.</p>

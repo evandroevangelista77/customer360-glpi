@@ -1,0 +1,17 @@
+<!--avisos|17. Avisos (sino, pop-up e Teams)-->
+<p>O Customer 360 envia seus alertas pelo plugin <b>Avisos</b>, com a origem <b>“Customer 360”</b> (ícone de alvo, cor índigo). Cada aviso aparece no <b>sino</b>, como <b>pop-up</b> e, se o canal estiver configurado, no <b>Teams</b>. A rotina diária registra cada aviso uma vez só: reexecutar não repete.</p>
+[[img:avisos|Menu Avisos filtrado pela origem “Customer 360”: vencimentos, aviso prévio, contas no vermelho e CSAT baixo.]]
+<table><thead><tr><th>Evento</th><th>Quando dispara</th><th>Quem recebe</th><th>Nível</th></tr></thead><tbody>
+<tr><td>Contrato vence em N dias</td><td>Ao entrar em cada marco (180/120/90/60/30 dias); só o marco mais próximo é enviado</td><td>CSM, comercial e responsável da renovação</td><td>Informação (180/120), Atenção (≤ 90), Perigo (≤ 30)</td></tr>
+<tr><td>Prazo de aviso prévio</td><td>Quando faltam os dias de aviso prévio do contrato</td><td>Idem</td><td>Atenção</td></tr>
+<tr><td>Contrato vencido</td><td>Vencido e ainda ativo</td><td>Idem</td><td>Perigo</td></tr>
+<tr><td>Renovação sem plano de sucesso</td><td>Renovação a 90 dias ou menos, conta sem plano</td><td>CSM e comercial</td><td>Atenção</td></tr>
+<tr><td>Renovação ganha no CRM</td><td>A oportunidade de renovação foi ganha</td><td>CSM e comercial</td><td>Sucesso</td></tr>
+<tr><td>Renovação concluída / perdida</td><td>Ao clicar em Renovou / Perdeu</td><td>CSM e comercial</td><td>Sucesso / Perigo</td></tr>
+<tr><td>Conta no vermelho</td><td>O Health Score passa para Vermelho (uma vez por mês)</td><td>CSM e comercial</td><td>Perigo</td></tr>
+<tr><td>CSAT baixo</td><td>Média abaixo do limite (uma vez por mês)</td><td>CSM e comercial</td><td>Atenção</td></tr>
+</tbody></table>
+<h3>17.1 Canal do Teams</h3>
+<p>Em <b>Avisos → Configuração</b> (administradores), a origem “Customer 360” aparece ao lado das demais; informe o webhook (Workflows) do canal e ligue o envio. Os avisos levam um cartão com a conta, o contrato e o vencimento.</p>
+[[img:avisos-config|Configuração do plugin Avisos: cada plugin (inclusive o Customer 360) tem o seu canal do Teams.]]
+<div class="note"><b>Atenção (instalação):</b> para a origem aparecer com nome e ícone próprios, o plugin Avisos precisa ter <code>'customer360' => ['Customer 360', 'ti-target-arrow', '#6366f1']</code> na lista <code>Canal::SOURCES</code>. No laboratório isso já foi feito (com backup do arquivo original); numa reinstalação do Avisos a partir do repositório, repita a linha. Para desligar tudo, desmarque <i>Enviar avisos pelo plugin Avisos</i> em Configurações.</div>

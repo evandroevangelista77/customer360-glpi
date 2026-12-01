@@ -1,0 +1,19 @@
+<!--ref|22. Referência rápida: o que cada ação gera-->
+<table><thead><tr><th>Ação</th><th>Onde</th><th>O que acontece</th></tr></thead><tbody>
+<tr><td>Salvar conta</td><td>Conta</td><td>Valida CNPJ; grava; calcula o Health Score inicial.</td></tr>
+<tr><td>Salvar avaliação</td><td>Conta</td><td>Grava notas e crítico; recalcula score/status; histórico; aviso se virar Vermelho.</td></tr>
+<tr><td>Recalcular notas automáticas</td><td>Conta</td><td>Relê CSAT e SLA e recalcula.</td></tr>
+<tr><td>Registrar ação do plano</td><td>Conta</td><td>Cria ação com tipo, responsável e prazo.</td></tr>
+<tr><td>Criar conta e contrato</td><td>Contas</td><td>Cria (ou acha) a conta e o contrato do CRM; abre o contrato.</td></tr>
+<tr><td>Salvar contrato</td><td>Contrato</td><td>Grava e registra no histórico alterações de valor, vigência e situação.</td></tr>
+<tr><td>Criar contrato no GLPI e ligar</td><td>Contrato</td><td>Cria o contrato nativo na entidade do cliente e liga.</td></tr>
+<tr><td>Abrir renovação</td><td>Contrato</td><td>Cria a renovação do contrato ativo.</td></tr>
+<tr><td>Adicionar / remover item</td><td>Contrato</td><td>Atualiza os itens (mesmo ID de origem atualiza).</td></tr>
+<tr><td>Criar no CRM</td><td>Renovações</td><td>Cria a oportunidade de renovação no funil.</td></tr>
+<tr><td>Renovou</td><td>Renovações</td><td>Contrato antigo “Renovado”; novo contrato ligado ao original; aviso de sucesso; entra no GRR/NRR.</td></tr>
+<tr><td>Perdeu</td><td>Renovações</td><td>Contrato “Encerrado”; motivo padronizado obrigatório; aviso de perigo; entra no GRR e vira evento de Churn.</td></tr>
+<tr><td>Cancelar contrato / Registrar redução</td><td>Ficha do contrato</td><td>Contrato “Cancelado” (ou valor reduzido); evento de Churn com motivo; conta perdida se não houver outro contrato ativo.</td></tr>
+<tr><td>Importar arquivo</td><td>Importar</td><td>Cria/atualiza contas, contratos e itens; exceções na fila.</td></tr>
+<tr><td>Executar agora</td><td>Configurações</td><td>Roda a rotina diária.</td></tr>
+<tr><td>Relatório executivo (PDF)</td><td>Painel</td><td>Gera e baixa o PDF de 8 páginas.</td></tr>
+</tbody></table>

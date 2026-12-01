@@ -1,0 +1,36 @@
+<!--crm|15. Onde aparece no CRM (e o que o CRM passou a exigir)-->
+<p>A integração com o plugin <b>CRM</b> funciona nos dois sentidos. O Customer 360 só <i>lê</i> as tabelas do CRM e cria oportunidades pela rotina oficial do próprio CRM; nada no CRM é alterado sem você ver.</p>
+<h3>15.1 CRM → Customer 360: da venda ganha ao contrato</h3>
+<ol class="steps">
+<li><b>Funil de vendas (CRM):</b> a oportunidade percorre a esteira até o <i>Fechamento</i>.</li>
+<li><b>Ganhar a venda:</b> o CRM agora confere o CNPJ e os dados do contrato (seção 15.2). Se faltar algo, a venda não fecha e o CRM mostra o que preencher.</li>
+<li><b>Customer 360 → Contas:</b> a venda aparece em “Vendas ganhas no CRM sem contrato” (seção <a href="#contas">7.4</a>).</li>
+<li><b>Criar conta e contrato:</b> a conta é achada pelo CNPJ (ou criada) e o contrato nasce ligado à oportunidade, com a vigência vinda do CRM.</li>
+</ol>
+[[img:crm-esteira|Ficha da oportunidade no CRM: a esteira de venda (Entrada até Fechamento) e o botão “Marcar como ganha”, que é o gatilho do Customer 360.]]
+<h3>15.2 O que o CRM passou a exigir (CRM 0.8.0)</h3>
+<table><thead><tr><th>Regra</th><th>Quando</th><th>Para quê</th></tr></thead><tbody>
+<tr><td><b>CNPJ válido</b> (14 dígitos e dígitos verificadores corretos; gravado com máscara)</td><td>Ao registrar ou editar a oportunidade, se o CNPJ for informado; e <b>obrigatório para fechar a venda</b>.</td><td>É a chave que liga a venda à conta do Customer 360 e ao RM. Um CNPJ antigo e inválido continua aceito enquanto não for alterado.</td></tr>
+<tr><td><b>Dados do contrato</b>: tipo (novo, renovação, aditivo), início, duração em meses e aviso prévio em dias</td><td>Exigidos <b>início e duração</b> ao fechar a venda, quando o Customer 360 está ativo.</td><td>O contrato nasce no Customer 360 já com vigência (início + duração) e aviso prévio, sem redigitação.</td></tr>
+</tbody></table>
+[[img:crm-oportunidade|Ficha da oportunidade no CRM: campo CNPJ (obrigatório para fechar a venda) e a nova seção “Dados do contrato”.]]
+[[img:crm-oportunidade-erro|Ao tentar ganhar uma venda sem CNPJ válido (ou sem os dados do contrato), o CRM recusa e explica onde preencher.]]
+[[img:crm-entrada-erro|Ao registrar uma entrada com CNPJ inválido, o CRM recusa e pede para conferir os 14 dígitos.]]
+<h3>15.3 Customer 360 → CRM: a renovação vira oportunidade</h3>
+<ol class="steps">
+<li>Em <b>Renovações</b>, na linha do contrato, clique em <b>Criar no CRM</b>.</li>
+<li>O plugin cria no funil a oportunidade <i>“Renovação · contrato · vence em dd/mm/aaaa”</i> (canal “Indicação”), com a empresa, o CNPJ, o contato da conta e o ATR como valor, atribuída ao responsável da renovação.</li>
+<li>O número da oportunidade aparece na linha (com link). Quando ela for <b>ganha</b> no CRM, o responsável recebe um aviso e a linha mostra o selo “ganha”; então clique em <b>Renovou</b>.</li>
+</ol>
+<div class="warn"><b>Atenção:</b> o CRM abre um ciclo financeiro automaticamente ao ganhar uma venda (opção “ciclo automático”). Isso vale também para as oportunidades de renovação; decida se quer esse comportamento para renovações. A conta precisa ter e-mail ou telefone do contato, porque o CRM exige um contato na oportunidade.</div>
+<h3>15.4 Onde o CRM aparece dentro do Customer 360</h3>
+<table><thead><tr><th>Tela</th><th>O que mostra</th></tr></thead><tbody>
+<tr><td>Painel executivo</td><td>Faixa amarela “N vendas ganhas no CRM ainda sem contrato”.</td></tr>
+<tr><td>Contas</td><td>Cartão “Vendas ganhas no CRM sem contrato” com o botão <b>Criar conta e contrato</b>.</td></tr>
+<tr><td>Conta 360°</td><td>Cartão “Oportunidades no CRM” (por CNPJ ou nome), com situação, valor e data.</td></tr>
+<tr><td>Contrato</td><td>Botão <b>Oportunidade no CRM</b> e o campo “Oportunidade do CRM (nº)”.</td></tr>
+<tr><td>Renovações</td><td>Coluna <b>CRM</b>: criar a oportunidade, ver o número e o selo “ganha”.</td></tr>
+<tr><td>Configurações</td><td>Cartão de estado da integração.</td></tr>
+</tbody></table>
+<h3>Itens da proposta e Catálogo de SKUs</h3>
+<p>Com o CRM 0.9.0 e o plugin <b>Catálogo de SKUs</b>, a oportunidade tem o cartão <i>Itens da proposta (SKU)</i>. Ao criar o contrato da venda ganha, o Customer 360 <b>copia os itens</b> (SKU, descrição, quantidade, unidade e valor) para o contrato, e a oportunidade de renovação criada pela tela Renovações já nasce com os itens do contrato. Veja o manual do Catálogo de SKUs, seção “No CRM”.</p>

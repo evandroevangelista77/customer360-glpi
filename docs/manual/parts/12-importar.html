@@ -1,0 +1,37 @@
+<!--importar|12. Importar (RM, carteira) e fila de exceções-->
+<p><b>Para que serve:</b> enquanto o RM não está integrado, os contratos entram por <b>arquivo CSV</b>. <b>Quem usa:</b> SalesOps (direito Atualizar). <b>Caminho:</b> Customer 360 → Importar.</p>
+[[img:importar|Tela de importação: tipo de arquivo, arquivo CSV, modelos para baixar e a fila de exceções.]]
+<h3>12.1 Como importar</h3>
+<ol class="steps">
+<li>Escolha <b>O que importar</b>: <i>Contratos e itens (exportação do RM)</i> ou <i>Carteira de clientes (planilha Health Score)</i>.</li>
+<li>Se quiser, marque <b>Criar contas que não existem</b> (por padrão contrato sem cliente vai para a fila de exceções).</li>
+<li>Escolha o arquivo CSV (separador <code>;</code> ou <code>,</code>; codificação UTF-8 ou Windows-1252; até 10 MB e 20 mil linhas) e clique em <b>Importar</b>.</li>
+<li>Veja o resultado: linhas lidas, criados, atualizados, itens, contas criadas e quantas foram para a fila.</li>
+</ol>
+<p>Os botões <b>Modelo de contratos</b> e <b>Modelo da carteira</b> baixam um CSV de exemplo já com os cabeçalhos corretos.</p>
+<h3>12.2 Arquivo de contratos e itens</h3>
+<p>Uma linha por <b>item</b>; as colunas do contrato se repetem nas linhas do mesmo contrato.</p>
+<table><thead><tr><th>Cabeçalho aceito</th><th>Campo</th></tr></thead><tbody>
+<tr><td><code>id_rm</code> (ou id_contrato, codigo_contrato)</td><td>ID do contrato no RM — a chave da importação.</td></tr>
+<tr><td><code>numero</code>, <code>cnpj</code>, <code>cliente</code></td><td>Número do contrato; CNPJ e nome para achar a conta.</td></tr>
+<tr><td><code>tipo</code>, <code>situacao</code></td><td>novo/renovação/aditivo; ativo/vigente, cancelado, encerrado.</td></tr>
+<tr><td><code>inicio</code>, <code>fim</code>, <code>aviso_previo</code></td><td>Datas dd/mm/aaaa ou aaaa-mm-dd; aviso em dias.</td></tr>
+<tr><td><code>valor_anual</code>, <code>valor_total</code></td><td>Valores em 1.234,56.</td></tr>
+<tr><td><code>fabricante</code>, <code>periodicidade</code></td><td>Texto; mensal/anual/plurianual/único.</td></tr>
+<tr><td><code>sku</code>, <code>solucao</code>, <code>quantidade</code>, <code>unidade</code>, <code>valor_item</code>, <code>id_item</code></td><td>Dados do item.</td></tr>
+</tbody></table>
+<p>Os cabeçalhos são aceitos sem acento, em qualquer ordem e com vários sinônimos.</p>
+<h3>12.3 Arquivo da carteira</h3>
+<p>Colunas: <code>cliente</code>, <code>cnpj</code>, <code>segmento</code>, <code>classe_abc</code> (A, B Estratégico, B Padrão, C), <code>fabricante_principal</code>, <code>csm_responsavel</code> (nome igual ao do usuário no GLPI), <code>receita_recorrente_anual</code>, <code>vencimento_do_contrato</code>, as seis notas (<code>entrega_e_sla</code>, <code>adocao_e_aderencia</code>, <code>relacionamento_executivo</code>, <code>satisfacao</code>, <code>saude_financeira_e_comercial</code>, <code>risco_de_renovacao</code>) e <code>alerta_critico</code> (Sim/Não). Cria ou atualiza as contas sem apagar o que já existe, cria um contrato inicial se a conta ainda não tem nenhum e grava as notas (recalculando o Health Score).</p>
+<h3>12.4 Regras que a importação garante</h3>
+<ul>
+<li><b>Idempotente:</b> reenviar o mesmo arquivo atualiza; não duplica contratos nem itens.</li>
+<li><b>Não desfaz o que foi feito à mão:</b> situação, ligação com o CRM, com o contrato nativo e observações são preservadas.</li>
+<li><b>CNPJ validado:</b> dígitos verificadores errados vão para a fila.</li>
+<li><b>Cada linha tem sistema de origem:</b> o contrato guarda “RM” e o ID original.</li>
+</ul>
+<h3>12.5 Fila de exceções</h3>
+[[img:importar-excecoes|Fila de exceções com duas linhas recusadas (CNPJ inválido): origem, referência, motivo, data e o botão Descartar.]]
+<p>Linhas que não puderam ser importadas (contrato sem cliente válido, CNPJ inválido) ficam na tabela da tela, com origem, referência, motivo e data. Corrija (cadastre a conta ou o CNPJ) e <b>reenvie o arquivo</b>: a exceção é resolvida sozinha. O botão <b>Descartar</b> remove uma linha que não precisa mais ser tratada. Enquanto houver exceções, o painel mostra o aviso amarelo.</p>
+<h3>12.6 Vendas ganhas do CRM</h3>
+<p>O cartão “CRM” da tela informa quantas vendas ganhas ainda estão sem contrato e leva à tela de Contas, onde se cria a conta e o contrato (seção <a href="#contas">7.4</a>).</p>

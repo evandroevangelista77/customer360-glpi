@@ -1,0 +1,19 @@
+<!--acesso|3. Acesso, perfis e direitos-->
+<p>O plugin cria o direito <code>plugin_customer360</code>, que aparece como a aba <b>Customer 360</b> em <b>Administração → Perfis → (perfil)</b>. Sem ele, o menu não aparece.</p>
+[[img:perfis|Aba Customer 360 em Administração → Perfis: marque os direitos de cada perfil e salve.]]
+<table><thead><tr><th>Direito</th><th>O que permite</th></tr></thead><tbody>
+<tr><td><b>Ler</b></td><td>Ver o menu, o painel, as contas, os contratos e as renovações.</td></tr>
+<tr><td><b>Criar</b></td><td>Cadastrar contas e contratos e criar conta/contrato a partir de uma venda do CRM.</td></tr>
+<tr><td><b>Atualizar</b></td><td>Editar contas, avaliar o Health Score, mexer em itens, renovações, importar arquivos e abrir as Configurações.</td></tr>
+<tr><td><b>Excluir</b></td><td>Direito padrão do GLPI (reservado para evoluções).</td></tr>
+<tr><td><b>Ver valores financeiros</b></td><td>Enxergar receita, ARR, ATR e valores de contrato e <b>baixar o relatório executivo em PDF</b>. Sem este direito os valores aparecem como <code>•••</code> e o botão do relatório some.</td></tr>
+</tbody></table>
+<div class="note"><b>Padrão na instalação:</b> perfis que podem alterar a configuração do GLPI (administradores) recebem todos os direitos, inclusive o financeiro; os demais perfis centrais recebem só <i>Ler</i>. Ajuste depois pela aba acima. Quem já estava logado precisa apenas recarregar a página: o direito vale na sessão aberta, sem novo login.</div>
+<h4>Quem deve ter o quê</h4>
+<table><thead><tr><th>Papel</th><th>Direitos sugeridos</th></tr></thead><tbody>
+<tr><td>CSM</td><td>Ler, Criar, Atualizar e Ver valores financeiros</td></tr>
+<tr><td>Executivo comercial</td><td>Ler e Ver valores financeiros (acompanha as contas e renovações)</td></tr>
+<tr><td>SalesOps</td><td>Ler, Criar, Atualizar e Ver valores financeiros (importa contratos do RM)</td></tr>
+<tr><td>Delivery / NOC</td><td>Ler (sem valores financeiros)</td></tr>
+<tr><td>Diretoria</td><td>Ler e Ver valores financeiros (painel e PDF)</td></tr>
+</tbody></table>

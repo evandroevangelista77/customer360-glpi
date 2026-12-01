@@ -1,0 +1,31 @@
+<!--integra|2. Como o plugin se conecta aos outros-->
+<p>O Customer 360 não guarda uma segunda cópia do cliente: ele <b>liga</b> o que já existe. A chave de cada ligação está na tabela abaixo.</p>
+[[svg:mapa|Mapa de conexões: o Customer 360 no centro. Seta cheia = o plugin recebe ou lê; seta tracejada = o plugin cria, grava ou envia. A chave de ligação é o CNPJ (CRM e RM) e a entidade do GLPI (chamados e CSAT).]]
+<h3>2.1 O que trafega em cada ligação</h3>
+<table><thead><tr><th>Ligação</th><th>Sentido</th><th>O que trafega</th><th>Quando</th><th>Como ajustar</th></tr></thead><tbody>
+<tr><td><b>CRM → Customer 360</b></td><td>lê</td><td>Oportunidades ganhas (empresa, CNPJ, valor, tipo, início, duração e aviso prévio do contrato).</td><td>Ao abrir Contas e ao clicar em “Criar conta e contrato”.</td><td>Plugin CRM ativo; no CRM, preencher CNPJ e Dados do contrato.</td></tr>
+<tr><td><b>Customer 360 → CRM</b></td><td>cria</td><td>Oportunidade de renovação (empresa, CNPJ, contato, ATR como valor, responsável).</td><td>Ao clicar em “Criar no CRM” em Renovações.</td><td>A conta precisa de e-mail ou telefone do contato.</td></tr>
+<tr><td><b>Satisfação → Customer 360</b></td><td>lê</td><td>Notas CSAT (1–5), NPS (0–10) e comentários das pesquisas respondidas, por entidade do GLPI.</td><td>Ao abrir a conta, o painel e o PDF; na rotina diária (nota automática e aviso de CSAT baixo).</td><td>Configurações → Notas automáticas (período, mínimo de respostas, limite de aviso).</td></tr>
+<tr><td><b>GLPI → Customer 360</b></td><td>lê</td><td>Chamados da entidade: resolvidos no prazo (SLA), abertos e vencidos.</td><td>Idem.</td><td>Configurações → período dos chamados e mínimo com SLA.</td></tr>
+<tr><td><b>Customer 360 ↔ contrato nativo do GLPI</b></td><td>cria e liga</td><td>Contrato nativo na entidade do cliente (nome, número, início, duração, aviso prévio).</td><td>Botão “Criar contrato no GLPI e ligar”.</td><td>Direito Atualizar.</td></tr>
+<tr><td><b>Customer 360 → Avisos</b></td><td>envia</td><td>Vencimentos (180/120/90/60/30), aviso prévio, contrato vencido, renovação sem plano, renovação ganha/concluída/perdida, conta no vermelho e CSAT baixo.</td><td>Rotina diária e ações do usuário (Renovou, Perdeu, salvar avaliação).</td><td>Configurações → marcos de aviso e liga/desliga; canal do Teams no plugin Avisos.</td></tr>
+<tr><td><b>RM → Customer 360</b></td><td>importa</td><td>Contratos e itens (CSV), com o ID do RM como chave.</td><td>Quando o SalesOps envia o arquivo em Importar.</td><td>Modelo de CSV na tela de importação.</td></tr>
+<tr><td><b>Customer 360 → VMO</b></td><td>cadastro</td><td>Iniciativa INI-0027 (portfólio e roadmap) e a aba Documentação com a especificação, o deck, as planilhas e este manual.</td><td>Manual (atualizado a cada versão).</td><td>VMO → Iniciativas → INI-0027 → Documentação.</td></tr>
+</tbody></table>
+<h3>2.2 Resumo por plugin</h3>
+<table><thead><tr><th>Conecta com</th><th>Chave</th><th>O que acontece</th><th>Onde você vê</th></tr></thead><tbody>
+<tr><td><b>CRM</b></td><td>CNPJ (ou nome da empresa)</td><td>Venda ganha vira <b>conta e contrato</b>. A renovação vira <b>oportunidade</b> no funil, e o plugin percebe quando ela é ganha. Desde o CRM 0.8.0, o fechamento exige CNPJ válido e os dados do contrato.</td><td>Contas (caixa de vendas ganhas), Renovações (“Criar no CRM”), ficha da conta (oportunidades), seção <a href="#crm">15</a></td></tr>
+<tr><td><b>Satisfação (CSAT/NPS)</b></td><td>Entidade do GLPI</td><td>Lê as pesquisas respondidas dos chamados do cliente: CSAT médio, % satisfeitos, NPS e comentários. A média alimenta a nota de Satisfação do Health Score e dispara aviso quando fica baixa.</td><td>Ficha da conta, painel (cartão CSAT), PDF, seção <a href="#csat">16</a></td></tr>
+<tr><td><b>Avisos</b></td><td>Usuário (CSM, comercial, responsável)</td><td>Envia os avisos do plugin ao sino, ao pop-up e ao canal do Teams, com a origem “Customer 360”.</td><td>Menu Avisos, seção <a href="#avisos">17</a></td></tr>
+<tr><td><b>GLPI nativo</b></td><td>Entidade, contrato, perfil</td><td>Chamados e SLA por entidade; contrato nativo como cabeçalho do contrato; direitos por perfil; rotina diária nas Ações automáticas.</td><td>Seção <a href="#glpi">18</a></td></tr>
+<tr><td><b>RM (ERP)</b></td><td>ID do contrato no RM</td><td>Ainda sem integração direta: contratos e itens entram por <b>arquivo CSV exportado do RM</b>, de forma idempotente (reenviar o arquivo atualiza, não duplica).</td><td>Importar, seção <a href="#importar">12</a></td></tr>
+<tr><td><b>VMO</b></td><td>Iniciativa</td><td>O próprio plugin está cadastrado como a iniciativa <b>INI-0027</b> do VMO, com a documentação (especificação, deck, planilhas e este manual) anexada na aba <i>Documentação</i>.</td><td>Seção <a href="#vmo">19</a></td></tr>
+</tbody></table>
+<div class="note"><b>O que não se conecta diretamente:</b> Ciclo Financeiro (só indiretamente: ao ganhar uma venda, o CRM abre o ciclo sozinho), Operacional 360, NOC 360 e Gestão de Demandas (Marketing).</div>
+<h3>A conta é o centro</h3>
+<p>Cada conta do Customer 360 guarda três chaves ao mesmo tempo, e é isso que une as fontes:</p>
+<table><thead><tr><th>Chave da conta</th><th>Liga com</th><th>Por que importa</th></tr></thead><tbody>
+<tr><td><b>CNPJ</b> (14 dígitos, validado)</td><td>CRM e RM</td><td>O CRM guarda o CNPJ como texto; a conta o normaliza. “CNPJ sozinho não identifica contrato”: um cliente tem vários contratos, por isso o contrato guarda também o ID de origem.</td></tr>
+<tr><td><b>Entidade do GLPI</b></td><td>Chamados, CSAT, contrato nativo</td><td>Sem entidade ligada a conta não tem CSAT nem SLA. A entidade e suas filhas entram na conta.</td></tr>
+<tr><td><b>Grupo econômico</b></td><td>Vários CNPJs</td><td>Reúne contas de um mesmo grupo (ex.: Banco e Seguradora) para consolidar a visão.</td></tr>
+</tbody></table>

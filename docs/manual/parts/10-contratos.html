@@ -1,0 +1,52 @@
+<!--contratos|10. Contratos-->
+<p><b>Para que serve:</b> o contrato como objeto de gestão: vigência, aviso prévio, receita, itens/SKU, histórico e a renovação em curso. <b>Caminho:</b> Customer 360 → Contratos.</p>
+<h3>10.1 Lista de contratos (Tabela principal)</h3>
+[[img:contratos|Contratos agrupados pelo mês do término: situação colorida, renovação, linha do tempo da vigência, prazo, ARR e saúde da conta.]]
+<table><thead><tr><th>Coluna</th><th>Significado</th></tr></thead><tbody>
+<tr><td><b>Nome</b> (e subtítulo)</td><td>Número do contrato; abaixo, a conta, o tipo (Novo, Renovação, Aditivo) e o fabricante.</td></tr>
+<tr><td><b>Resp.</b></td><td>CSM da conta.</td></tr>
+<tr><td><b>Situação</b></td><td>Célula colorida: <span class="g">Vigente</span>, <span style="color:#d97706;font-weight:700">Vence em N d</span> (dentro da janela), <span class="r">Vencido</span>, <span style="color:#d97706;font-weight:700">Sem vigência</span> (falta a data de término), Renovado, Encerrado ou Cancelado.</td></tr>
+<tr><td><b>Renovação</b></td><td>Etapa da cadência (D-90 Mapear, D-60 Propor, D-30 Fechar), quando há renovação aberta.</td></tr>
+<tr><td><b>Timeline</b></td><td>Quanto da vigência já passou (do início ao término).</td></tr>
+<tr><td><b>Prazo</b></td><td>Data de término (vermelha se já venceu).</td></tr>
+<tr><td><b>ARR</b></td><td>Receita anual recorrente do contrato.</td></tr>
+<tr><td><b>Saúde</b></td><td>Cinco estrelas = Health Score da conta (score ÷ 20, arredondado para cima).</td></tr>
+</tbody></table>
+<p><b>Grupos:</b> Meses anteriores (vermelho), Este mês, Próximo mês, cada mês seguinte e Sem prazo. <b>Filtros:</b> busca (contrato, cliente, fabricante), Situação (padrão <i>Ativo</i>), Vence em (vencidos, 30 a 180 dias) e Origem (Manual, RM, CRM).</p>
+[[img:contratos-d|Gaveta do contrato: ARR, situação, término, vigência, renovação em curso, itens e atalhos para abrir o contrato ou a conta.]]
+<h3>10.2 Ficha do contrato</h3>
+[[img:contrato|Ficha do contrato: cartões de situação, ARR, valor total e vencimento; dados do contrato; ações; itens/SKU; histórico.]]
+<table><thead><tr><th>Campo</th><th>Para que serve</th></tr></thead><tbody>
+<tr><td><b>Conta *</b></td><td>A que cliente o contrato pertence.</td></tr>
+<tr><td><b>Número do contrato *</b></td><td>O número original (preservado).</td></tr>
+<tr><td><b>ID de origem (RM/CRM)</b> e <b>Origem</b></td><td>Identificador do contrato no sistema de origem. Com ele a importação é <b>idempotente</b>: reenviar o mesmo arquivo atualiza em vez de duplicar. Para contratos de origem RM/CRM o campo fica protegido.</td></tr>
+<tr><td><b>Tipo</b></td><td>Novo, Renovação ou Aditivo.</td></tr>
+<tr><td><b>Situação</b></td><td>Ativo, Renovado, Encerrado ou Cancelado. Só os <b>ativos</b> contam no ARR.</td></tr>
+<tr><td><b>Fabricante principal / Periodicidade</b></td><td>Mensal, Anual, Plurianual ou Pagamento único.</td></tr>
+<tr><td><b>Início e término da vigência</b></td><td>O término alimenta a janela de renovação e os avisos. O sistema recusa término anterior ao início.</td></tr>
+<tr><td><b>Aviso prévio (dias)</b></td><td>Prazo que o cliente tem para avisar; gera aviso próprio quando o prazo chega.</td></tr>
+<tr><td><b>Receita anual recorrente / Valor total</b></td><td>ARR (base do ATR e do painel) e valor global do contrato. Visíveis só com o direito financeiro; quem não o tem não consegue zerar os valores ao salvar.</td></tr>
+<tr><td><b>Contrato nativo (GLPI)</b> / <b>Oportunidade do CRM</b></td><td>Números dos registros ligados.</td></tr>
+</tbody></table>
+<h3>10.3 Novo contrato</h3>
+[[img:contrato-novo|Novo contrato a partir da conta: a conta já vem preenchida.]]
+<h3>10.4 Contrato criado a partir do CRM: o que falta</h3>
+<p>Quando o contrato nasce de uma venda ganha, o plugin preenche o que o CRM sabe (valor, tipo e, no CRM 0.8.0, início, duração e aviso prévio). O que ainda faltar aparece numa faixa laranja no topo, o cursor já fica no campo de término e a faixa tem um link para o botão <b>Salvar contrato</b>.</p>
+[[img:contrato-incompleto|Contrato criado do CRM sem vigência: a faixa laranja lista o que falta (início e término da vigência, aviso prévio, itens/SKU).]]
+<h3>10.5 Cartões da ficha</h3>
+[[img:contrato-d-venc|Gaveta “Vencimento e renovação”: término, aviso prévio e a etapa da renovação.]]
+<h3>10.6 Itens do contrato (SKU)</h3>
+<p>Cada item tem SKU, solução, fabricante, quantidade, unidade, valor e vigência. Use o formulário de baixo para adicionar; a lixeira remove. O cabeçalho mostra a <b>soma dos itens</b> e avisa quando ela difere do valor do contrato (regra “sem duplicar receita”). Itens importados do RM entram com o ID de origem, e reenviar o arquivo atualiza a quantidade e o valor sem duplicar.</p>
+<h3>10.7 Ações do contrato</h3>
+<ul>
+<li><b>Criar contrato no GLPI e ligar:</b> cria o contrato nativo na entidade do cliente (nome, número, início, duração em meses e aviso prévio) e liga ao cabeçalho. Depois aparece o botão <b>Abrir contrato do GLPI</b>. O nativo dá a ligação com chamados, documentos e o alerta nativo do GLPI (seção <a href="#glpi">18</a>).</li>
+<li><b>Abrir renovação:</b> abre manualmente a renovação do contrato (a rotina já faz isso 180 dias antes do vencimento).</li>
+<li><b>Ver conta</b> e <b>Oportunidade no CRM</b>: atalhos.</li>
+</ul>
+<h3>10.8 Histórico (trilha de auditoria)</h3>
+<p>Toda criação e toda alteração de valor, vigência ou situação fica registrada com data, usuário e o antes/depois, no fim da ficha (regra de negócio “alterações preservam histórico”).</p>
+<h3>Cancelar e reduzir</h3>
+<p>Na ficha de um contrato ativo, <b>Cancelar contrato</b> (data + motivo) e <b>Registrar redução</b> (novo valor anual + motivo) alimentam o controle de <a href="#churn">Churn</a>.</p>
+[[img:contrato-churn|Botões Cancelar contrato e Registrar redução na ficha do contrato.]]
+<h3>Itens com SKU do Catálogo de SKUs</h3>
+<p>Com o plugin <b>Catálogo de SKUs</b> instalado, o campo SKU do item sugere os códigos do catálogo, confere o status (ativo, em descontinuação…), preenche descrição, fabricante e unidade e mostra um selo na linha. O painel ganha o cartão <b>Itens com SKU do catálogo</b> e a rotina usa o gatilho de renovação do SKU. Veja o manual do Catálogo de SKUs.</p>

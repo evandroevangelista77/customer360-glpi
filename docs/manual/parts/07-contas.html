@@ -1,0 +1,30 @@
+<!--contas|7. Contas-->
+<p><b>Para que serve:</b> a lista da carteira. <b>Quem usa:</b> CSM, comercial e gerência. <b>Caminho:</b> Customer 360 → Contas.</p>
+[[img:contas|Lista de contas na Tabela principal: agrupada por Health Score, com responsável, classe, score, próximo vencimento, ARR e prioridade.]]
+<h3>7.1 Como ler a tabela</h3>
+<table><thead><tr><th>Coluna</th><th>Significado</th></tr></thead><tbody>
+<tr><td><b>Nome</b> (e subtítulo)</td><td>Nome do cliente; abaixo, CNPJ, grupo econômico e situação (ex.: “Em onboarding”). Clique para abrir a conta 360°.</td></tr>
+<tr><td><b>Resp.</b></td><td>Avatar do CSM (círculo tracejado “?” = sem CSM definido).</td></tr>
+<tr><td><b>Health Score</b></td><td>Célula colorida com o status e o score (0–100): Vermelho, Amarelo, Verde ou Sem avaliação.</td></tr>
+<tr><td><b>Classe</b></td><td>Classe ABC de cobertura (A top account, B estratégico, B padrão, C escalável).</td></tr>
+<tr><td><b>Score</b></td><td>Barra com o score (mais cheia = mais saudável).</td></tr>
+<tr><td><b>Próx. vencimento</b></td><td>Data do contrato ativo que vence primeiro e quantos dias faltam (vermelho se já venceu).</td></tr>
+<tr><td><b>ARR</b></td><td>Receita anual recorrente dos contratos ativos da conta.</td></tr>
+<tr><td><b>Prioridade</b></td><td>Estrelas pela matriz: P1 = 5, P3 = 4, P2 = 3, P4 = 2 (passe o mouse para ver o nome do quadrante).</td></tr>
+</tbody></table>
+<h3>7.2 Filtros</h3>
+<p>Buscar (nome, CNPJ ou grupo), Classe, Health Score, CSM e Grupo econômico. As listas paginam de 50 em 50.</p>
+<h3>7.3 A gaveta da conta</h3>
+<p>Clique em qualquer linha: abre o resumo com Health Score, ARR, prioridade, responsáveis, cobertura, contratos e as próximas ações do plano; botões <b>Abrir conta 360°</b> e <b>Novo contrato</b>.</p>
+[[img:contas-d|Gaveta de uma conta: resumo rápido sem sair da lista.]]
+<h3>7.4 Vendas ganhas no CRM sem contrato</h3>
+<p>No topo da lista, quando o plugin CRM está ativo e há vendas ganhas que ainda não viraram contrato, aparece o cartão abaixo (quem tem o direito <i>Criar</i>). Cada linha mostra a oportunidade, a empresa, o CNPJ, o valor e a data de ganho.</p>
+<ol class="steps">
+<li>Clique em <b>Criar conta e contrato</b> na linha da venda.</li>
+<li>O plugin procura a conta pelo CNPJ (ou nome); se não existe, cria a conta. Em seguida cria o contrato com o valor da venda e — se o CRM já tiver — a vigência e o aviso prévio.</li>
+<li>Você é levado direto à <b>tela do contrato</b>, com um aviso dizendo o que falta completar e o cursor já no campo de término da vigência. Preencha e clique em <b>Salvar contrato</b> (seção <a href="#contratos">10</a>).</li>
+</ol>
+<div class="note">Uma venda só vira contrato <b>uma vez</b>; oportunidades de renovação criadas pelo Customer 360 não aparecem nesta lista (a renovação é tratada em Renovações).</div>
+<h3>7.5 Nova conta</h3>
+<p>Botão <b>Nova conta</b> (direito <i>Criar</i>) abre o formulário descrito na seção <a href="#conta">8</a>.</p>
+[[img:conta-nova|Formulário de nova conta: nome, CNPJ, grupo, segmento, classe, CSM, comercial, entidade do GLPI, contato e plano de sucesso.]]

@@ -1,0 +1,22 @@
+<!--instalacao|23. Instalação, testes e dados de demonstração-->
+<h3>23.1 Instalar ou atualizar</h3>
+<pre># copie a pasta do plugin para &lt;glpi&gt;/plugins/customer360 e ajuste o dono
+sudo chown -R www-data:www-data &lt;glpi&gt;/plugins/customer360
+cd &lt;glpi&gt;
+sudo -u www-data php bin/console plugin:install customer360
+sudo -u www-data php bin/console plugin:activate customer360</pre>
+<p>A instalação cria as tabelas <code>glpi_plugin_customer360_*</code> (incluindo <code>_churn</code>, da versão 0.2.0), as configurações padrão, o direito (com a aba em Perfis) e a ação automática. Ao atualizar o código, rode <code>plugin:install</code> de novo (é idempotente). Funciona no GLPI 11 e no GLPI 12 (mesmo código). Para a integração completa instale também o <b>CRM 0.8.0 ou superior</b>, o plugin <b>Satisfação</b> e o <b>Avisos</b>.</p>
+<h3>23.2 Testes</h3>
+<pre>sudo -u www-data env GLPI_ROOT=&lt;glpi&gt; php plugins/customer360/tests/smoke.php   # mais de 70 verificações (inclui churn e possível churn)
+sudo -u www-data env GLPI_ROOT=&lt;glpi&gt; php plugins/crm/tests/fechamento.php       # CNPJ e fechamento da venda (CRM 0.8.0)</pre>
+<p>O teste do Customer 360 cobre CNPJ, contas, contratos e itens, importação idempotente, fila de exceções, Health Score (fórmula da planilha), CSAT e SLA, renovações, a rotina diária (sem repetir avisos), as integrações com CRM e Avisos e o PDF. Ele cria dados <code>[Teste C360]</code> e os remove.</p>
+<h3>23.3 Dados de demonstração</h3>
+<pre>php plugins/customer360/tools/seed_demo.php           # cria 10 contas "[Demo]" com contratos, notas, chamados e CSAT
+php plugins/customer360/tools/seed_demo.php --reset   # remove</pre>
+<h3>23.4 Fora do escopo desta versão</h3>
+<ul>
+<li>Integração direta com o RM (hoje por CSV).</li>
+<li>Adoção e utilização por fabricante.</li>
+<li>QBR/EBR agendados com pauta e cobertura por TAM.</li>
+<li>Painel por CSM e restrição de visibilidade por carteira.</li>
+</ul>

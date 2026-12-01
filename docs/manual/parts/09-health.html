@@ -1,0 +1,34 @@
+<!--health|9. Health Score e priorização-->
+<p>O Health Score segue a metodologia da planilha <i>Health Score da Carteira</i>: seis dimensões avaliadas de 1 a 5, com pesos, que resultam em um score de 0 a 100.</p>
+<table><thead><tr><th>Dimensão</th><th>Peso</th><th>O que avalia</th><th>Nota 1</th><th>Nota 3</th><th>Nota 5</th></tr></thead><tbody>
+<tr><td><b>Entrega e SLA</b> <span class="pill">automática</span></td><td>25%</td><td>SLA, incidentes críticos, estabilidade</td><td>SLA descumprido com recorrência</td><td>Desvios pontuais, tratados</td><td>SLA cumprido; operação estável</td></tr>
+<tr><td><b>Adoção e aderência</b></td><td>20%</td><td>Contratado × implantado × utilizado</td><td>Menos de 50% em uso</td><td>Entre 50% e 80%</td><td>Mais de 80% e valor percebido</td></tr>
+<tr><td><b>Relacionamento executivo</b></td><td>20%</td><td>Sponsor, C-level, QBR/EBR</td><td>Sem sponsor</td><td>Sponsor identificado; QBR irregular</td><td>Sponsor engajado; QBR em dia</td></tr>
+<tr><td><b>Satisfação</b> <span class="pill">automática</span></td><td>15%</td><td>CSAT/NPS, reclamações</td><td>Detratores ou reclamações recorrentes</td><td>Neutro</td><td>Promotor; elogios</td></tr>
+<tr><td><b>Saúde financeira e comercial</b></td><td>10%</td><td>Adimplência, pressão de preço</td><td>Inadimplência ou pedido de redução</td><td>Atrasos pontuais</td><td>Adimplente</td></tr>
+<tr><td><b>Risco de renovação</b></td><td>10%</td><td>Concorrência, decisor, orçamento</td><td>Concorrente ativo</td><td>Sinais de dúvida</td><td>Renovação planejada e sinalizada</td></tr>
+</tbody></table>
+<h3>9.1 O cálculo</h3>
+<pre>Score = (média ponderada das seis notas − 1) ÷ 4 × 100
+
+Verde     score ≥ 70
+Amarelo   score ≥ 50
+Vermelho  abaixo de 50, ou "Alerta crítico" marcado (força Vermelho)</pre>
+<p><b>Exemplo da planilha:</b> notas 4, 3, 2, 3, 4, 2 → média ponderada 3,05 → score 51 → Amarelo. O plugin reproduz esse resultado exatamente.</p>
+<div class="note"><b>Precisam das seis notas.</b> Enquanto faltar alguma, a conta fica “Sem avaliação”, sem score e fora da matriz de prioridade.</div>
+[[img:conta-health|Na ficha da conta: as seis notas, o score, o status e a prioridade do Health Score.]]
+<h3>9.2 Notas automáticas</h3>
+<table><thead><tr><th>Nota</th><th>De onde vem</th><th>Regra</th></tr></thead><tbody>
+<tr><td><b>Entrega e SLA</b></td><td>Chamados da entidade do GLPI (últimos 90 dias)</td><td>% resolvido no prazo: ≥ 95% → 5; ≥ 85% → 4; ≥ 70% → 3; ≥ 50% → 2; abaixo → 1. Três ou mais chamados vencidos ainda abertos tiram 1 ponto. Exige pelo menos 3 chamados com SLA.</td></tr>
+<tr><td><b>Satisfação</b></td><td>Plugin Satisfação (últimos 180 dias)</td><td>CSAT médio (1 a 5, uma casa decimal). Exige pelo menos 3 respostas.</td></tr>
+</tbody></table>
+<p>A <b>nota digitada pelo CSM sempre vence</b> a automática. Deixe o campo em branco para voltar a usar a automática (o campo mostra “auto 4.3” como dica). A coluna <i>De onde vem</i> da tela mostra “Informada pelo CSM” ou “Automática” e explica a origem (ex.: “75% dos 4 chamados dentro do prazo”).</p>
+<h3>9.3 Quando recalcula</h3>
+<ul>
+<li>Ao clicar em <b>Salvar avaliação</b>.</li>
+<li>Ao clicar em <b>Recalcular notas automáticas agora</b> (embaixo do cartão da avaliação).</li>
+<li>Todo dia, na rotina automática (se a opção estiver ligada nas Configurações).</li>
+</ul>
+<p>Cada mudança de score ou status é guardada no <b>histórico</b> (as bolinhas “dd/mm · score” abaixo da avaliação) e a passagem para Vermelho avisa o CSM e o comercial.</p>
+<h3>9.4 Priorização: impacto × risco</h3>
+<p>Não se prioriza “quem reclama mais”, e sim o impacto financeiro combinado ao risco. <b>Impacto alto</b> = ARR da conta ≥ R$ 300 mil (ajustável). <b>Risco alto</b> = Health Score Amarelo ou Vermelho. O resultado são os quadrantes P1 a P4 descritos na seção <a href="#painel">6.2</a>.</p>

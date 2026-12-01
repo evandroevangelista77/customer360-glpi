@@ -1,0 +1,42 @@
+<!--visao|1. O que é o Customer 360-->
+<p>O <b>Customer 360</b> é o plugin do GLPI que dá ao time de Customer Success (CS) e ao Comercial uma <b>visão única do cliente</b>: quem é a conta, quais contratos ela tem, quanto isso representa de receita recorrente, como está a saúde da relação (chamados, SLA e satisfação), quando cada contrato vence e o que precisa ser feito para renovar. Ele fica no menu lateral, na seção <b>Customer 360</b> (logo abaixo do CRM), e funciona no GLPI 11 e no GLPI 12.</p>
+<p>O plugin nasceu da <i>Especificação Funcional do Customer 360</i>, do deck <i>Customer Success na Oakmont — Framework, Processo e Plano</i> e da planilha <i>Health Score da Carteira</i>. A ideia central é a do framework <b>LAER</b> (Land, Adopt, Expand, Renew): a venda entra pelo CRM, o CS assume a conta, mede a saúde, planeja a renovação e a expansão e protege a receita recorrente.</p>
+<h3>Fluxo de ponta a ponta</h3>
+[[flow]]
+[[img:painel|Painel executivo do Customer 360.]]
+[[svg:fluxo|Fluxo de ponta a ponta, por raia: onde o dado nasce (CRM e RM), onde o CS trabalha (Customer 360), o que o plugin lê (GLPI e Satisfação) e para onde envia (Avisos e VMO). Os números são os passos da tabela abaixo.]]
+<h3>1.1 Passo a passo do fluxo, com o plugin de cada etapa</h3>
+<table><thead><tr><th>Passo</th><th>Onde acontece</th><th>O que acontece</th><th>Quem</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td>CRM · Funil de vendas</td><td>A oportunidade avança na esteira (Entrada, Qualificação, Orçamento, Negociação, Fechamento).</td><td>Comercial</td></tr>
+<tr><td><b>2</b></td><td>CRM · ficha da oportunidade</td><td>Ao <b>ganhar a venda</b> o CRM exige CNPJ válido e os dados do contrato (tipo, início, duração, aviso prévio). Se faltar, recusa e mostra onde preencher.</td><td>Comercial</td></tr>
+<tr><td><b>3</b></td><td>Customer 360 · Contas</td><td>A venda aparece em “Vendas ganhas no CRM sem contrato”. <b>Criar conta e contrato</b> acha a conta pelo CNPJ (ou cria) e cria o contrato com o valor da venda.</td><td>CS / SalesOps</td></tr>
+<tr><td><b>4</b></td><td>Customer 360 · Contrato (e RM por CSV)</td><td>Completa vigência e aviso prévio, cadastra os itens/SKU e, se quiser, cria o contrato nativo do GLPI. O RM entra por CSV, sem duplicar.</td><td>CS / SalesOps</td></tr>
+<tr><td><b>5</b></td><td>Customer 360 · Conta (lendo GLPI e Satisfação)</td><td>Seis notas formam o Health Score: <b>Entrega e SLA</b> vem dos chamados do GLPI e <b>Satisfação</b> vem do CSAT do plugin Satisfação; as demais o CSM informa. Resultado: score, status e quadrante P1–P4.</td><td>CSM</td></tr>
+<tr><td><b>6</b></td><td>Customer 360 · Renovações (rotina diária)</td><td>A rotina abre a renovação 180 dias antes do vencimento e avança D-90 Mapear, D-60 Propor e D-30 Fechar, avisando o responsável pelo plugin <b>Avisos</b>. “Criar no CRM” abre a oportunidade de renovação (passo 9).</td><td>CSM + Comercial</td></tr>
+<tr><td><b>7</b></td><td>Customer 360 · Renovações</td><td><b>Renovou</b> cria o novo contrato ligado ao original; <b>Perdeu</b> registra o motivo. Ambos alimentam GRR, NRR e taxa de renovação.</td><td>CSM + Comercial</td></tr>
+<tr><td><b>8</b></td><td>Customer 360 · Painel e PDF</td><td>Indicadores com gaveta lateral e o relatório executivo em PDF (logo da OAK em todas as páginas).</td><td>Gerência</td></tr>
+<tr><td><b>9</b></td><td>CRM · funil (volta)</td><td>A oportunidade de renovação segue no funil; quando é <b>ganha</b>, o plugin avisa e o CSM clica em Renovou (passo 7).</td><td>Comercial</td></tr>
+</tbody></table>
+<p>Em paralelo, a <b>rotina diária</b> (cron do GLPI) roda sem ninguém: abre renovações, envia os avisos, recalcula o Health Score e guarda o histórico. O próprio plugin está registrado como iniciativa no <b>VMO</b> (INI-0027), com a documentação anexada.</p>
+<div class="note"><b>Como ler este manual.</b> Cada seção descreve uma tela, na ordem em que você usa o plugin: <i>para que serve</i>, <i>quem pode usar</i>, <i>o que cada campo faz</i> e <i>o resultado</i>. A seção <a href="#passo">4</a> é o roteiro completo, do primeiro acesso ao relatório; as seções <a href="#crm">15</a> a <a href="#vmo">19</a> mostram <b>onde os dados aparecem em outros plugins</b> (CRM, CSAT, Avisos, GLPI e VMO). Todas as telas foram capturadas no laboratório, com clientes fictícios marcados <code>[Demo]</code>.</div>
+<div class="cols">
+  <div class="card"><h4>Customer Success (CSM)</h4><p>Cuida da carteira: avalia o Health Score, mantém o plano de sucesso, conduz QBR e acompanha as renovações.</p></div>
+  <div class="card"><h4>Comercial</h4><p>Fecha a venda no CRM, vê o contrato nascer na conta e fecha a renovação e a expansão que o CS qualifica.</p></div>
+  <div class="card"><h4>SalesOps / Financeiro</h4><p>Mantém a base de contratos e itens (hoje por arquivo exportado do RM), a receita e as cotações de renovação.</p></div>
+  <div class="card"><h4>Delivery / NOC</h4><p>Alimenta o plugin com dados de serviço: chamados, SLA e incidentes por cliente (pelo GLPI).</p></div>
+  <div class="card"><h4>Gerência e diretoria</h4><p>Painel executivo, GRR, NRR, matriz de prioridade e o relatório em PDF.</p></div>
+  <div class="card"><h4>Administrador</h4><p>Perfis e direitos, pesos e faixas do Health Score, janelas de renovação e integrações.</p></div>
+</div>
+<h3>O que o plugin faz</h3>
+<table><thead><tr><th>Área</th><th>O que entrega</th></tr></thead><tbody>
+<tr><td><b>Contas</b></td><td>Cadastro do cliente com CNPJ validado, grupo econômico, segmento, classe ABC (cobertura), CSM, comercial, contato e <b>entidade do GLPI</b> (a ponte com chamados e CSAT).</td></tr>
+<tr><td><b>Contratos</b></td><td>Cabeçalho do contrato (vigência, aviso prévio, receita anual e total), <b>itens/SKU</b>, histórico de alterações, ligação com o <b>contrato nativo do GLPI</b> e com a oportunidade do CRM.</td></tr>
+<tr><td><b>Health Score</b></td><td>Seis notas ponderadas (metodologia da planilha), com <b>CSAT</b> e <b>SLA</b> lidos automaticamente do GLPI, status Verde/Amarelo/Vermelho e histórico.</td></tr>
+<tr><td><b>Priorização</b></td><td>Matriz impacto financeiro × risco (P1 a P4): onde agir primeiro.</td></tr>
+<tr><td><b>Renovações</b></td><td>Pipeline D-90 Mapear, D-60 Propor e D-30 Fechar; “Renovou” cria o novo contrato; “Perdeu” registra o motivo; GRR, NRR e taxa de renovação.</td></tr>
+<tr><td><b>Painel executivo</b></td><td>Indicadores do deck (ARR, ATR, risco, GRR/NRR, CSAT) com <b>gaveta lateral</b> em cada cartão.</td></tr>
+<tr><td><b>Relatório em PDF</b></td><td>Relatório executivo A4 com capa, 8 seções (inclui Churn) e o logotipo da OAK em todas as páginas.</td></tr>
+<tr><td><b>Importação</b></td><td>CSV do RM (contratos e itens) e da carteira, com fila de exceções.</td></tr>
+<tr><td><b>Avisos</b></td><td>Vencimentos (180/120/90/60/30 dias), aviso prévio, contrato vencido, conta no vermelho, CSAT baixo — no sino, no pop-up e no Teams.</td></tr>
+</tbody></table>
+<p>O plugin <b>não substitui</b> o CRM, o ERP (RM) nem a ferramenta de satisfação: ele <i>cruza</i> o que já existe nesses sistemas e acrescenta o que faltava — o contrato como objeto, a saúde da conta e a gestão da renovação.</p>

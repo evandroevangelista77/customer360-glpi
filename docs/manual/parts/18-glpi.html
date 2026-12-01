@@ -1,0 +1,12 @@
+<!--glpi|18. Onde aparece no GLPI (contrato nativo, chamados, ações automáticas)-->
+<h3>18.1 Contrato nativo do GLPI</h3>
+<p>O cabeçalho do contrato no Customer 360 pode estar ligado a um <b>contrato nativo do GLPI</b> (Gestão → Contratos). Na ficha do contrato, clique em <b>Criar contrato no GLPI e ligar</b>: o plugin cria o contrato na <b>entidade do cliente</b> com nome “Conta · número”, número, data de início, duração em meses e aviso prévio. Depois, o botão <b>Abrir contrato do GLPI</b> leva a ele.</p>
+[[img:glpi-contrato|Contrato nativo do GLPI criado pelo Customer 360: o título traz a conta e o número do contrato, e a entidade é a do cliente. Abas: Custos, Fornecedores, Itens afetados, Documentos, Chamados, Histórico.]]
+<p><b>Por que usar o nativo junto:</b> ele dá o vínculo com chamados, ativos e documentos e usa o alerta de fim de contrato do próprio GLPI. O Customer 360 guarda o que o nativo não tem: itens/SKU, receita (ARR), histórico, origem (RM/CRM) e a renovação.</p>
+<h3>18.2 Chamados e SLA</h3>
+<p>Os chamados da <b>entidade</b> do cliente alimentam o cartão <i>Atendimento</i> da conta (SLA cumprido, abertos, vencidos) e a nota automática de <i>Entrega e SLA</i> (seção <a href="#health">9.2</a>). Nada é copiado: o plugin consulta os chamados do GLPI.</p>
+<h3>18.3 Ações automáticas (rotina diária)</h3>
+<p>A rotina <code>customer360daily</code> aparece em <b>Configurar → Ações automáticas</b>, executa uma vez por dia (modo externo/cron) e pode ser executada na hora pelo botão da tela de Configurações.</p>
+[[img:glpi-cron|Ação automática “customer360daily” em Configurar → Ações automáticas (abas Estatísticas e Logs mostram as execuções).]]
+<h3>18.4 Perfis</h3>
+<p>Os direitos do plugin ficam na aba <b>Customer 360</b> de Administração → Perfis (seção <a href="#acesso">3</a>).</p>

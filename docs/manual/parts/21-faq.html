@@ -1,0 +1,17 @@
+<!--faq|21. Dúvidas frequentes e solução de problemas-->
+<table><thead><tr><th>Situação</th><th>O que fazer</th></tr></thead><tbody>
+<tr><td>O menu <b>Customer 360</b> não aparece.</td><td>Falta o direito <i>Ler</i> na aba Customer 360 do seu perfil (seção 3), ou o plugin não está ativado.</td></tr>
+<tr><td>Os valores aparecem como <code>•••</code> e não há botão de PDF.</td><td>Seu perfil não tem <i>Ver valores financeiros</i>.</td></tr>
+<tr><td>A conta está “Sem avaliação”.</td><td>Faltam notas: o Health Score precisa das seis. Preencha as manuais e ligue a conta à entidade do GLPI para ter Entrega e SLA e Satisfação automáticas.</td></tr>
+<tr><td>CSAT e SLA aparecem “—”.</td><td>A conta não tem entidade do GLPI ligada, ou há poucas respostas/chamados (mínimo 3 de cada, ajustável).</td></tr>
+<tr><td>“CNPJ inválido” ao salvar a conta.</td><td>Confira os 14 dígitos. CNPJ repetido em outra conta também é recusado.</td></tr>
+<tr><td>Importei o arquivo e as linhas foram para a fila.</td><td>Veja o motivo na fila (cliente não encontrado ou CNPJ inválido), corrija e reenvie o mesmo arquivo.</td></tr>
+<tr><td>A venda ganha não aparece em Contas.</td><td>Ela já virou contrato, é uma oportunidade de renovação criada pelo plugin, ou o plugin CRM está inativo.</td></tr>
+<tr><td>O CRM não deixa ganhar a venda.</td><td>Informe um CNPJ válido e, com o Customer 360 ativo, o início e a duração do contrato (seção 15.2).</td></tr>
+<tr><td>“Criar no CRM” falha.</td><td>A conta precisa de e-mail ou telefone do contato.</td></tr>
+<tr><td>GRR e NRR aparecem “—”.</td><td>Ainda não há renovação fechada nos últimos 12 meses.</td></tr>
+<tr><td>Não chegam avisos.</td><td>Confira em Configurações se os avisos estão ligados, se o plugin Avisos está ativo e se a conta tem CSM/comercial definidos. A rotina só avisa cada evento uma vez.</td></tr>
+<tr><td>O contrato aparece em “Sem prazo”.</td><td>Falta a data de término da vigência: preencha e salve o contrato.</td></tr>
+<tr><td>Uma conta aparece em “possível churn” mas está tudo certo.</td><td>Confira os sinais na gaveta da conta: normalize o Health Score, renove/encerre o contrato vencido ou crie o plano de sucesso e o sinal some.</td></tr>
+<tr><td>O churn de receita está alto demais.</td><td>Ele divide pelo ARR do início do período; confira as datas de início dos contratos e o período do filtro.</td></tr>
+</tbody></table>

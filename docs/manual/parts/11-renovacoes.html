@@ -1,0 +1,36 @@
+<!--renov|11. Renovações-->
+<p><b>Para que serve:</b> governar a receita recorrente. Cada contrato ativo que se aproxima do vencimento vira uma <b>renovação</b> com responsável, valor a renovar (ATR) e etapa na cadência do deck. <b>Caminho:</b> Customer 360 → Renovações.</p>
+[[img:renovacoes|Pipeline de renovações por etapa: D-90 Mapear, D-60 Propor e D-30 Fechar, com ATR, saúde da conta, responsável, oportunidade no CRM e ações.]]
+<h3>11.1 A cadência D-90 · D-60 · D-30</h3>
+<table><thead><tr><th>Etapa</th><th>O que fazer</th></tr></thead><tbody>
+<tr><td><b>D-90 · Mapear</b></td><td>ATR do período, saúde da conta e decisores.</td></tr>
+<tr><td><b>D-60 · Propor</b></td><td>Revisão do valor entregue e proposta de renovação com o Comercial.</td></tr>
+<tr><td><b>D-30 · Fechar</b></td><td>Negociação, cotação via SalesOps e renovação antes do vencimento.</td></tr>
+</tbody></table>
+<p>A rotina diária abre a renovação quando faltam até 180 dias (ajustável) e <b>avança a etapa sozinha</b> (mais de 60 dias = Mapear; 31–60 = Propor; até 30 = Fechar), sem nunca voltar para trás. Você também pode trocar a etapa no seletor da linha.</p>
+[[img:renovacoes-fechar|Etapa D-30 · Fechar: contratos para fechar, inclusive um já vencido (“vencido há 12 d”), com ações Renovou e Perdeu.]]
+<h3>11.2 Cartões do topo</h3>
+<p>Em aberto (quantidade e ATR), GRR, NRR e taxa de renovação dos últimos 12 meses; cada um abre a gaveta com as renovações.</p>
+<h3>11.3 Colunas e ações de cada linha</h3>
+<table><thead><tr><th>Coluna / ação</th><th>O que faz</th></tr></thead><tbody>
+<tr><td><b>Conta / contrato</b></td><td>Link para a conta; abaixo, o contrato. O botão de painel ao lado do nome abre a gaveta da renovação.</td></tr>
+<tr><td><b>Vence</b></td><td>Data e dias restantes (vermelho se já venceu).</td></tr>
+<tr><td><b>ATR</b></td><td>Valor anual do contrato a renovar.</td></tr>
+<tr><td><b>Health</b></td><td>Status da conta.</td></tr>
+<tr><td><b>Responsável</b></td><td>Seletor: troca o responsável na hora. Padrão: o executivo comercial da conta (ou o CSM).</td></tr>
+<tr><td><b>CRM</b></td><td><b>Criar no CRM</b> cria a oportunidade de renovação no funil (exige e-mail ou telefone do contato na conta). Depois aparece o número da oportunidade e, quando ela é ganha no CRM, o selo “ganha”.</td></tr>
+<tr><td><b>Etapa</b></td><td>Seletor para mudar a etapa.</td></tr>
+<tr><td><b>Renovou</b></td><td>Abre uma janelinha pedindo o <b>valor anual renovado</b> (já vem o ATR). Ao confirmar: o contrato antigo vira “Renovado”, nasce o <b>novo contrato</b> (vigência seguinte, mesma duração, ligado ao original) e você é levado a ele para conferir e salvar.</td></tr>
+<tr><td><b>Perdeu</b></td><td>Pede o <b>motivo padronizado</b> (obrigatório) e uma observação. O contrato vira “Encerrado”, a perda entra no GRR e vira evento na tela <a href="#churn">Churn</a>.</td></tr>
+</tbody></table>
+[[img:renovacoes-renovou|Janelinha “Renovou”: informe o valor anual renovado; o plugin cria o novo contrato ligado ao original.]]
+[[img:renovacoes-d|Gaveta de uma renovação: contrato, saúde da conta, responsável, oportunidade no CRM e atalhos.]]
+<h3>11.4 GRR, NRR e taxa de renovação</h3>
+<table><thead><tr><th>Indicador</th><th>Fórmula (renovações fechadas nos últimos 12 meses)</th></tr></thead><tbody>
+<tr><td><b>GRR</b></td><td>Σ mín(ATR; valor renovado) ÷ Σ ATR. A expansão não conta, e uma perda conta como zero retido.</td></tr>
+<tr><td><b>NRR</b></td><td>Σ valor renovado ÷ Σ ATR (com expansão e contração).</td></tr>
+<tr><td><b>Taxa de renovação</b></td><td>Renovadas ÷ (renovadas + perdidas).</td></tr>
+</tbody></table>
+<h3>11.5 Fechadas recentemente</h3>
+<p>No fim da tela, as últimas 15 renovações fechadas (renovado ou perdido), com ATR, valor renovado, data e motivo.</p>
+<div class="tip"><b>Fluxo recomendado:</b> a 90 dias, mapear decisores e atualizar o plano de sucesso; a 60, <b>Criar no CRM</b> e propor; a 30, fechar com o Comercial. Quando o CRM marca a oportunidade como ganha, o plugin avisa o responsável: então clique em <b>Renovou</b> e informe o valor final.</div>
