@@ -366,6 +366,8 @@ class Assistente
         $groups = [
             ['title' => 'Consultar agora', 'icon' => 'ti-search', 'chips' => [
                 ['label' => 'Carteira', 'icon' => 'ti-chart-donut-3', 'ask' => 'Como está a carteira?'],
+                ['label' => 'Maiores contas', 'icon' => 'ti-trophy', 'ask' => 'Quais as maiores contas?'],
+                ['label' => 'Churn do ano', 'icon' => 'ti-chart-arrows-vertical', 'ask' => 'Qual o churn?'],
                 ['label' => 'Renovações abertas', 'icon' => 'ti-refresh', 'ask' => 'Quais renovações estão abertas?'],
                 ['label' => 'Contas no vermelho', 'icon' => 'ti-heartbeat', 'ask' => 'Quais contas estão no vermelho?'],
                 ['label' => 'Possível churn', 'icon' => 'ti-door-exit', 'ask' => 'Quais contas estão em possível churn?'],
@@ -532,6 +534,29 @@ class Assistente
         if ($acc && ($data || !$howto)) {
             return self::byAccount($acc);
         }
+        // maior / menor conta, maior receita, principais clientes (também "qual a maior?" curto, dentro do Customer 360)
+        if (!$acc && (preg_match('/\b(maior(?:es)?|menor(?:es)?|principais|top|mais importantes?|mais valios[ao]s?)\b.{0,30}\b(contas?|clientes?|receitas?|arr|contratos?|carteira)\b|\b(contas?|clientes?)\b.{0,30}\b(maior|menor) (receita|arr|valor|faturamento)\b|\bmaior (receita|faturamento|arr)\b/', $f)
+            || preg_match('/^(qual|quem) (e )?(a |o )?(maior|menor)\W*$/', $f))) {
+            return self::biggest($f);
+        }
+        // taxa de churn, receita perdida, motivos mais comuns
+        if (!$acc && preg_match('/\bchurn\b|\breceita perdida\b|\bperda de receita\b|\bclientes? perdid\w*\b.{0,15}\b(quanto|taxa|valor)\b/', $f)
+            && preg_match('/\b(qual|quanto|taxa|indice|percentual|valor|motivos? (mais|principais)|principais motivos?|tivemos|resumo|numeros?)\b/', $f) && !preg_match('/\b(como|onde|significa|calcula\w*|registr\w*)\b/', $f)
+            && !preg_match('/\b(risco|possivel)\b/', $f)) {
+            return self::churnMetrics();
+        }
+        // riscos (sem a palavra churn)
+        if (!$acc && preg_match('/\b(riscos?|em risco|correndo risco|ameacad\w*|vao sair|podem sair|podemos perder)\b/', $f) && !preg_match('/\b(como|onde|significa|calcula\w*)\b/', $f)) {
+            return self::atRisk();
+        }
+        // contas novas
+        if (!$acc && preg_match('/\b(contas?|clientes?) (novas?|novos|recentes?)\b|\b(novas?|novos|ultimas?|ultimos) (contas?|clientes?)\b/', $f)) {
+            return self::newAccounts();
+        }
+        // carteira: receita total, quantos clientes
+        if (!$acc && preg_match('/\b(receita|arr|mrr|faturamento) (total|da carteira|anual|recorrente)\b|\bquant[oa]s? (clientes?|contas?)\b|\btotal de (clientes?|contas?)\b|\bresumo da carteira\b/', $f)) {
+            return self::portfolio();
+        }
         if (preg_match('/\b(vendas?|oportunidades?)\b.{0,40}\b(ganh\w*|fechad\w*)\b.{0,40}\b(contrato|conta)\b|\bsem contrato\b/', $f)) {
             return self::wonPending();
         }
@@ -679,6 +704,76 @@ class Assistente
             return ['Você não é CSM nem executivo comercial de nenhuma conta ativa.', []];
         }
         return self::listAccounts('Suas contas (como CSM ou comercial): ' . count($rows) . ' (ARR ' . self::money(array_sum(array_column($rows, 'arr'))) . ').', $rows);
+    }
+
+    /** Contas ativas por receita anual (ARR): maiores ou menores. */
+    private static function biggest(string $f): array
+    {
+        $rows = array_values(array_filter(Account::portfolio(), fn ($a) => $a['status'] !== 'inativo' && $a['arr'] > 0));
+        $small = (bool) preg_match('/\bmenor(es)?\b/', $f);
+        usort($rows, fn ($a, $b) => $small ? $a['arr'] <=> $b['arr'] : $b['arr'] <=> $a['arr']);
+        if (!$rows) {
+            return ['Não há contas ativas com contrato e receita para comparar.', []];
+        }
+        $total = array_sum(array_column($rows, 'arr'));
+        $text = ($small ? 'Menores contas' : 'Maiores contas') . ' por receita anual (ARR de contratos ativos):' . "\n\n";
+        $actions = [];
+        foreach (array_slice($rows, 0, 8) as $i => $a) {
+            $share = $total > 0 && Account::canFin() ? ' (' . round(100 * $a['arr'] / $total, 1) . '% da carteira)' : '';
+            $text .= ($i + 1) . '. ' . trim((string) preg_replace('/^\[Demo\]\s*/u', '', (string) $a['name'])) . ' · ARR ' . self::money($a['arr']) . $share
+                . ' · Health Score ' . (Health::STATUSES[$a['hstatus']][0] ?? 'sem avaliação') . ($a['score'] !== null && $a['score'] !== '' ? ' (' . (int) $a['score'] . ')' : '')
+                . ' · ' . (int) $a['n_contracts'] . ' contrato(s)' . (!empty($a['next_end']) ? ' · próximo vencimento ' . self::day($a['next_end']) : '') . "\n";
+            if ($i < 4) {
+                $actions[] = self::accLink($a);
+            }
+        }
+        $text .= "\nCarteira: " . count($rows) . ' conta(s) com receita, ARR total ' . self::money($total) . '.';
+        return [$text, $actions];
+    }
+
+    /** Churn dos últimos 12 meses: taxas, receita perdida, contas perdidas, motivos e win-back. */
+    private static function churnMetrics(): array
+    {
+        $m = Churn::metrics(365);
+        $text = 'Churn dos últimos 12 meses (base ' . self::money((float) $m['base']) . ' de ARR em ' . self::day($m['since']) . "):\n"
+            . '• Churn de receita: ' . ($m['revenue_churn'] ?? '—') . '% (perdas ' . self::money((float) $m['lost']) . ' + reduções ' . self::money((float) $m['reduction']) . ")\n"
+            . '• Churn de clientes (logos): ' . ($m['logo_churn'] ?? '—') . '% · ' . $m['logos_lost'] . ' conta(s) perdida(s) · ' . $m['winback'] . " recuperada(s) (win-back)\n";
+        foreach ($m['by_kind'] as $k => $v) {
+            if ($v['n']) {
+                $text .= '• ' . Churn::KINDS[$k][0] . ': ' . $v['n'] . ' · ' . self::money((float) $v['value']) . "\n";
+            }
+        }
+        if ($m['by_reason']) {
+            $text .= "\nPrincipais motivos:\n";
+            foreach (array_slice($m['by_reason'], 0, 5, true) as $r => $v) {
+                $text .= '• ' . Churn::reasonLabel((string) $r) . ': ' . $v['n'] . ' · ' . self::money((float) $v['value']) . "\n";
+            }
+        }
+        $risk = Churn::atRisk();
+        if ($risk) {
+            $text .= "\nAgora há " . count($risk) . ' conta(s) em possível churn (pergunte "quais clientes estão em risco?").';
+        }
+        return [rtrim($text), [['kind' => 'app', 'label' => 'Abrir o churn', 'icon' => 'ti-door-exit', 'url' => Menu::url('/front/churn.php')]]];
+    }
+
+    /** Contas criadas mais recentemente. */
+    private static function newAccounts(): array
+    {
+        $rows = Account::portfolio();
+        usort($rows, fn ($a, $b) => strcmp((string) ($b['date_creation'] ?? ''), (string) ($a['date_creation'] ?? '')));
+        if (!$rows) {
+            return ['Ainda não há contas cadastradas.', []];
+        }
+        $text = "Contas mais recentes:\n\n";
+        $actions = [];
+        foreach (array_slice($rows, 0, 8) as $i => $a) {
+            $text .= '• ' . trim((string) preg_replace('/^\[Demo\]\s*/u', '', (string) $a['name'])) . ' · desde ' . self::day($a['date_creation'] ?? null) . ' · ARR ' . self::money($a['arr'])
+                . ' · Health Score ' . (Health::STATUSES[$a['hstatus']][0] ?? 'sem avaliação') . "\n";
+            if ($i < 4) {
+                $actions[] = self::accLink($a);
+            }
+        }
+        return [rtrim($text), $actions];
     }
 
     private static function atRisk(): array
