@@ -46,7 +46,7 @@ function plugin_init_customer360(): void
 /** Seção "Customer 360" no menu lateral, logo abaixo do CRM (ou de RH/Financeiro, se o CRM não estiver ativo). */
 function plugin_customer360_redefine_menus(array $menu): array
 {
-    $content = Menu::content();
+    $content = Menu::sideContent();
     unset($menu[Menu::SECTOR]);
     if (!$content) {
         return $menu;

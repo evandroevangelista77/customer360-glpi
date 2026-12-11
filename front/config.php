@@ -14,33 +14,34 @@ Menu::guard(true);
 $self = Menu::url('/front/config.php');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Html::redirect só no fim, fora do try: no GLPI 12 ele lança exceção e o catch a trataria como erro
     try {
         if (($_POST['action'] ?? '') === 'run') {
             $n = Cron::run();
             Session::addMessageAfterRedirect('Rotina executada: ' . $n . ' ação(ões).', false, INFO);
-            Html::redirect($self);
+        } else {
+            $in = [];
+            foreach (Settings::DEFAULTS as $k => $default) {
+                $in[$k] = trim((string) ($_POST[$k] ?? ''));
+            }
+            foreach (['avisos', 'auto_health', 'sku_strict'] as $flag) {
+                $in[$flag] = !empty($_POST[$flag]) ? '1' : '0';
+            }
+            foreach (['green_min', 'yellow_min', 'high_revenue', 'window_days', 'open_days', 'csat_days', 'csat_min', 'sla_days', 'sla_min'] as $n) {
+                $in[$n] = (string) max(0, (int) $in[$n]);
+            }
+            $in['csat_alert'] = (string) max(1, min(5, (float) str_replace(',', '.', $in['csat_alert'])));
+            foreach (array_keys(Health::DIMENSIONS) as $k) {
+                $in['w_' . $k] = (string) max(0, (int) $in['w_' . $k]);
+            }
+            $days = array_filter(array_map('intval', explode(',', $in['alert_days'])));
+            $in['alert_days'] = $days ? implode(',', $days) : Settings::DEFAULTS['alert_days'];
+            if ((int) $in['yellow_min'] >= (int) $in['green_min']) {
+                throw new RuntimeException('O limite do Amarelo precisa ser menor que o do Verde.', 422);
+            }
+            Settings::set($in);
+            Session::addMessageAfterRedirect('Configuração salva.', false, INFO);
         }
-        $in = [];
-        foreach (Settings::DEFAULTS as $k => $default) {
-            $in[$k] = trim((string) ($_POST[$k] ?? ''));
-        }
-        foreach (['avisos', 'auto_health', 'sku_strict'] as $flag) {
-            $in[$flag] = !empty($_POST[$flag]) ? '1' : '0';
-        }
-        foreach (['green_min', 'yellow_min', 'high_revenue', 'window_days', 'open_days', 'csat_days', 'csat_min', 'sla_days', 'sla_min'] as $n) {
-            $in[$n] = (string) max(0, (int) $in[$n]);
-        }
-        $in['csat_alert'] = (string) max(1, min(5, (float) str_replace(',', '.', $in['csat_alert'])));
-        foreach (array_keys(Health::DIMENSIONS) as $k) {
-            $in['w_' . $k] = (string) max(0, (int) $in['w_' . $k]);
-        }
-        $days = array_filter(array_map('intval', explode(',', $in['alert_days'])));
-        $in['alert_days'] = $days ? implode(',', $days) : Settings::DEFAULTS['alert_days'];
-        if ((int) $in['yellow_min'] >= (int) $in['green_min']) {
-            throw new RuntimeException('O limite do Amarelo precisa ser menor que o do Verde.', 422);
-        }
-        Settings::set($in);
-        Session::addMessageAfterRedirect('Configuração salva.', false, INFO);
     } catch (Throwable $e) {
         Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
     }

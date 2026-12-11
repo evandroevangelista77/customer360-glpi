@@ -48,12 +48,31 @@ class Menu
         return $items;
     }
 
+    /** Menu lateral: uma só entrada. As telas do plugin ficam em abas no topo de cada página (padrão do NOC 360). */
+    public static function sideContent(): array
+    {
+        $items = self::content();
+        if (!$items) {
+            return [];
+        }
+        $first = reset($items);
+        return [self::SECTOR => ['title' => 'Customer 360', 'page' => $first['page'], 'icon' => $first['icon']]];
+    }
+
+    /** Barra do plugin no topo: marca + abas (padrão OAK; ver AppBar). Sem $active, acha a aba pelo endereço. */
+    public static function tabs(string $active = ''): string
+    {
+        $items = self::content();
+        return count($items) < 2 ? '' : AppBar::render($items, $active, ['key' => 'customer360', 'name' => 'Customer 360', 'icon' => 'ti ti-building-community', 'color' => '#0891b2']);
+    }
+
     public static function header(string $title, string $item): void
     {
-        \Html::header($title, '', self::SECTOR, $item);
+        \Html::header($title, '', self::SECTOR, self::SECTOR);
         echo self::css();
         echo \Html::script(self::url('/js/drawer.js'), ['version' => PLUGIN_CUSTOMER360_VERSION . '-' . @filemtime(dirname(__DIR__) . '/public/js/drawer.js')], false);
         echo self::assistant($item);
+        echo self::tabs($item);
     }
 
     /**
